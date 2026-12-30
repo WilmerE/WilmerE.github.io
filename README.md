@@ -38,6 +38,14 @@ El [reproductor](playlist/index.html) lee [playlist.json](playlist/media/playlis
 
 ## Mantenimiento
 
+### Actualizar la caché al publicar
+
+Después de modificar CSS o JavaScript, ejecuta `python3 scripts/versionar.py` desde la raíz antes de preparar el commit. El script usa Python 3.9 o posterior y actualiza los enlaces de las páginas principales y de `playlist/index.html`. Incluye los HTML actualizados junto con los archivos que cambiaste.
+
+Cada archivo local tiene una versión `?v=…` calculada a partir de su contenido. Cuando el navegador recibe el HTML actualizado, pide la nueva URL y puede reutilizar los demás recursos en caché. Para comprobar si hay versiones pendientes sin editar archivos, ejecuta `python3 scripts/versionar.py --check`.
+
+Para reemplazar una imagen, usa un nombre nuevo o cambia su versión en todas las referencias, incluidas las variantes de `srcset` y los enlaces para ampliarla. Las imágenes nuevas con ruta propia ya tienen una URL distinta.
+
 ### Portada y navegación
 
 - **Clientes.** La portada permite arrastrar los logos, ampliar el conjunto con dos dedos y pausar la flotación. Con el foco en la sección, las flechas desplazan el conjunto, `+` y `-` ajustan el zoom y `0` restablece la vista. Consulta la [guía de logos WebP](img/clients/README.md) para actualizar las imágenes.

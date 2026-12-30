@@ -2,6 +2,8 @@
 
 La portada usa el [logo vectorial de VConnection](client-7.svg) y las versiones WebP de `web/` para los demás clientes. Los PNG y JPG originales quedan disponibles para generar otras resoluciones.
 
+El [isotipo de Soluciones Empresariales](web/solucemsa.webp) identifica la colaboración de 2020 a 2023. Se guardó una copia local del [ícono oficial](https://solucemsa.com/wp-content/uploads/2021/07/cropped-favicon-270x270.png) en WebP sin pérdida, con transparencia y 270 × 270 píxeles.
+
 ## Sustituir un logo
 
 1. Guarda el original en `img/clients/`. Conserva la transparencia si el diseño la utiliza.

@@ -410,8 +410,8 @@ ul {
 	z-index: 0;
 	background:
 		radial-gradient(circle at 20% 17%, var(--mist) 4px, transparent 5px),
-		radial-gradient(circle at var(--dot-gold, 39% 15%), var(--accent-color) 5px, transparent 6px),
-		radial-gradient(circle at var(--dot-crimson, 75% 20%), var(--crimson) 4px, transparent 5px),
+		radial-gradient(circle at var(--dot-gold, 50% 13%), var(--accent-color) 5px, transparent 6px),
+		radial-gradient(circle at var(--dot-crimson, 81% 23%), var(--crimson) 4px, transparent 5px),
 		radial-gradient(circle at 9% 53%, var(--primary-light) 5px, transparent 6px),
 		radial-gradient(circle at 91% 51%, var(--accent-color) 4px, transparent 5px),
 		radial-gradient(circle at 25% 77%, var(--accent-color) 4px, transparent 5px),
@@ -480,24 +480,32 @@ ul {
 }
 
 .client-publiprim {
-	left: 31%;
-	top: 19%;
+	left: 27%;
+	top: 21%;
 	background: #142144;
 	--period: 3.4s;
 	--delay: -2s;
 }
 
 .client-vconnection {
-	left: 50%;
+	left: 42%;
 	top: 14%;
 	--image-size: 81%;
 	--period: 3.5s;
 	--delay: -1.5s;
 }
 
+.client-solucemsa {
+	left: 58%;
+	top: 14%;
+	--image-size: 82%;
+	--period: 3.9s;
+	--delay: -3.2s;
+}
+
 .client-pyd {
-	left: 68%;
-	top: 18%;
+	left: 73%;
+	top: 21%;
 	--image-size: 94%;
 	--period: 3.8s;
 	--delay: -6s;
@@ -512,7 +520,7 @@ ul {
 
 .client-noovi {
 	left: 12%;
-	top: 38%;
+	top: 34%;
 	background: #fdd638;
 	--size: min(12cqw, 23cqh);
 	--image-size: 100%;
@@ -521,8 +529,8 @@ ul {
 }
 
 .client-nilas {
-	left: 85%;
-	top: 33%;
+	left: 87%;
+	top: 34%;
 	--image-size: 84%;
 	--period: 3.7s;
 	--delay: -3s;
@@ -695,19 +703,20 @@ ul {
 	.clients-orbit-container {
 		width: min(100%, 104cqh);
 		height: min(100%, 165cqw);
-		--dot-gold: 36% 17%;
-		--dot-crimson: 64% 17%;
+		--dot-gold: 31% 22%;
+		--dot-crimson: 69% 22%;
 	}
 
 	.client-link {
-		--size: min(22cqw, 16cqh);
+		--size: min(21cqw, 15cqh);
 	}
 
-	.client-publiprim { left: 22%; top: 14%; }
-	.client-vconnection { top: 11%; }
-	.client-pyd { left: 78%; top: 14%; }
-	.client-noovi { left: 15%; top: 32%; }
-	.client-nilas { left: 85%; top: 32%; }
+	.client-publiprim { left: 14%; top: 14%; }
+	.client-vconnection { left: 38%; top: 11%; }
+	.client-solucemsa { left: 62%; top: 11%; }
+	.client-pyd { left: 86%; top: 14%; }
+	.client-noovi { left: 13%; top: 32%; }
+	.client-nilas { left: 87%; top: 32%; }
 	.client-colegio { left: 15%; top: 66%; }
 	.client-express { left: 85%; top: 66%; }
 	.client-medida { left: 14%; top: 85%; }
