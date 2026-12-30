@@ -490,7 +490,7 @@ ul {
 .client-vconnection {
 	left: 50%;
 	top: 14%;
-	--image-size: 90%;
+	--image-size: 81%;
 	--period: 3.5s;
 	--delay: -1.5s;
 }
@@ -503,7 +503,6 @@ ul {
 	--delay: -6s;
 }
 
-.client-vconnection img,
 .client-pyd img,
 .client-bella img,
 .client-noovi img {

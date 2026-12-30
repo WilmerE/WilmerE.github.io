@@ -1,6 +1,6 @@
 # Logos de clientes
 
-La portada usa las versiones WebP de `web/`. Los PNG y JPG originales quedan disponibles para generar otras resoluciones.
+La portada usa el [logo vectorial de VConnection](client-7.svg) y las versiones WebP de `web/` para los demás clientes. Los PNG y JPG originales quedan disponibles para generar otras resoluciones.
 
 ## Sustituir un logo
 
