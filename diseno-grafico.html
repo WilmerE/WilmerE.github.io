@@ -6,554 +6,186 @@
 	<meta name="description" content="Portafolio de Diseño Gráfico - Animaciones, Logotipos, Tarjetas Digitales y más. Proyectos creativos de Wilmer Pelicó">
 	<meta name="keywords" content="diseño gráfico, animación, logotipos, After Effects, Illustrator, Photoshop, tarjetas digitales, invitaciones">
 	<meta name="author" content="Wilmer Pelicó">
-	<meta name="theme-color" content="#003770">
-	
+	<meta name="theme-color" content="#0F1739">
+
 	<!-- Open Graph Meta Tags -->
 	<meta property="og:title" content="Diseño Gráfico - Portfolio P3L1CO">
 	<meta property="og:description" content="Animaciones, logotipos, tarjetas digitales y desarrollo creativo. Proyectos de diseño gráfico profesional">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://wilmere.github.io/diseno-grafico.html">
 	<meta property="og:image" content="https://wilmere.github.io/img/proyectos/diseno/banner-diseno.jpg">
-	
+
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Diseño Gráfico - Portfolio P3L1CO">
 	<meta name="twitter:description" content="Animaciones, logotipos y desarrollo creativo">
-	
+
 	<title>Diseño Gráfico - Wilmer Pelicó</title>
-	<link rel="stylesheet" type="text/css" href="css/estilos.css">
-	<link rel="icon" href="img/favicon.ico" type="image/png">
+	<link rel="icon" href="img/favicon.ico">
+	<link rel="stylesheet" href="css/estilos.css?v=13">
+	<link rel="stylesheet" href="css/proyecto-web.css?v=2">
 	<style>
-		/* Navbar Styles */
-		.navbar {
-			position: fixed;
-			top: 0;
-			left: 0;
-			right: 0;
-			z-index: 1000;
-			background: rgba(255, 255, 255, 0.95);
-			backdrop-filter: blur(10px);
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-			padding: 0.5rem 0;
+		.category-section + .category-section {
+			margin-top: clamp(2rem, 5vw, 4rem);
 		}
-		
-		.navbar .container {
-			max-width: 1400px;
-			margin: 0 auto;
-			padding: 0 2rem;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			min-height: 70px;
-		}
-		
-		.nav-brand {
-			display: flex;
-			align-items: center;
-		}
-		
-		.brand-logo {
-			height: 50px;
-			width: auto;
-			object-fit: contain;
-			transition: transform 0.3s ease;
-		}
-		
-		.brand-logo:hover {
-			transform: scale(1.05);
-		}
-		
-		.nav-toggle {
-			display: none;
-			flex-direction: column;
-			gap: 5px;
-			background: none;
-			border: none;
-			cursor: pointer;
-			padding: 5px;
-		}
-		
-		.nav-toggle span {
-			display: block;
-			width: 25px;
-			height: 3px;
-			background: var(--primary-color);
-			transition: 0.3s;
-			border-radius: 2px;
-		}
-		
-		.nav-menu {
-			display: flex;
-			list-style: none;
-			gap: 2rem;
-			margin: 0;
-			padding: 0;
-		}
-		
-		.nav-item {
-			margin: 0;
-		}
-		
-		.nav-link {
-			color: var(--text-primary);
-			text-decoration: none;
-			font-weight: 500;
-			transition: color 0.3s ease;
-			position: relative;
-			padding: 0.5rem 0;
-		}
-		
-		.nav-link::after {
-			content: '';
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			width: 0;
-			height: 2px;
-			background: var(--primary-color);
-			transition: width 0.3s ease;
-		}
-		
-		.nav-link:hover {
-			color: var(--primary-color);
-		}
-		
-		.nav-link:hover::after {
-			width: 100%;
-		}
-		
-		.design-section {
-			padding: calc(var(--spacing-xl) + 70px) 0 var(--spacing-xl);
-			background: #f8f9fa;
-			min-height: 100vh;
-		}
-		
-		.design-header {
-			text-align: center;
-			margin-bottom: var(--spacing-xl);
-			max-width: 900px;
-			margin-left: auto;
-			margin-right: auto;
-		}
-		
-		.design-header h1 {
-			font-size: 2.5rem;
-			color: #1a1a1a;
-			margin-bottom: var(--spacing-md);
-		}
-		
-		.design-header p {
-			font-size: 1.1rem;
-			color: #666;
-			line-height: 1.6;
-		}
-		
-		.category-section {
-			margin-bottom: var(--spacing-xl);
-		}
-		
+
 		.category-title {
-			font-size: 2rem;
-			color: #1a1a1a;
-			margin-bottom: var(--spacing-md);
+			font-size: clamp(1.5rem, 3vw, 1.8rem);
 			text-align: center;
-			position: relative;
-			padding-bottom: var(--spacing-sm);
 		}
-		
-		.category-title::after {
-			content: '';
-			position: absolute;
-			bottom: 0;
-			left: 50%;
-			transform: translateX(-50%);
-			width: 80px;
-			height: 3px;
-			background: var(--gradient-accent);
-			border-radius: 2px;
-		}
-		
+
 		.category-description {
 			text-align: center;
-			color: #666;
-			margin-bottom: var(--spacing-lg);
-			font-size: 1rem;
+			color: var(--text-secondary);
+			margin: 0.5rem auto 1.5rem;
 		}
-		
+
 		.projects-grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-			gap: var(--spacing-lg);
-			max-width: 1200px;
-			margin: 0 auto;
-			padding: 0 var(--spacing-md);
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+			gap: 1.5rem;
 		}
-		
+
 		.project-card {
-			background: #ffffff;
+			display: grid;
+			grid-template-columns: min(40%, 14rem) minmax(0, 1fr);
+			background: var(--bg-primary);
+			border: 1px solid var(--border-color);
 			border-radius: var(--radius-lg);
 			overflow: hidden;
-			box-shadow: var(--shadow-md);
-			transition: var(--transition-base);
-			opacity: 1 !important;
-			transform: translateY(0) !important;
+			box-shadow: var(--shadow-sm);
 		}
-		
-		.project-card:hover {
-			transform: translateY(-5px);
-			box-shadow: var(--shadow-lg);
-		}
-		
-		.project-content {
-			position: relative;
-			width: 100%;
-			background: #000;
-		}
-		
-		/* Preview Card Container */
+
 		.preview-container {
 			position: relative;
-			width: 100%;
-			overflow: hidden;
-			border-radius: var(--radius-md) var(--radius-md) 0 0;
-			cursor: pointer;
-			transition: var(--transition-base);
-			display: block;
-			text-decoration: none;
+			background: var(--primary-color);
 		}
-		
-		.preview-container:hover {
-			opacity: 0.95;
+
+		.preview-container:focus-visible {
+			outline-offset: -3px;
+			outline-color: var(--accent-color);
 		}
-		
+
 		.preview-image {
-			width: 100%;
-			height: 300px;
-			object-fit: cover;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-			overflow: hidden;
-			position: relative;
-		}
-		
-		.preview-image video,
-		.preview-image img {
+			display: block;
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
-			display: block;
-			position: absolute;
-			top: 0;
-			left: 0;
 		}
-		
-		.preview-image video {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			display: block;
-		}
-		
+
 		.preview-overlay {
 			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			background: rgba(0, 0, 0, 0.4);
-			display: flex;
-			align-items: center;
-			justify-content: center;
+			inset: 0;
+			display: grid;
+			place-items: center;
+			background: #070B1D66;
 			opacity: 0;
-			transition: var(--transition-base);
+			transition: opacity var(--transition-base);
 		}
-		
-		.preview-container:hover .preview-overlay {
+
+		.preview-container:is(:hover, :focus-visible) .preview-overlay {
 			opacity: 1;
 		}
-		
-		.preview-play-icon {
-			width: 80px;
-			height: 80px;
-			background: rgba(255, 255, 255, 0.9);
+
+		.preview-overlay svg {
+			width: 3.5rem;
+			height: 3.5rem;
+			padding: 0.875rem;
+			color: var(--primary-color);
+			background: var(--accent-color);
 			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			transform: scale(0.9);
-			transition: var(--transition-base);
 		}
-		
-		.preview-container:hover .preview-play-icon {
-			transform: scale(1);
-		}
-		
-		.preview-play-icon svg {
-			width: 40px;
-			height: 40px;
-			fill: var(--accent-color);
-		}
-		
+
 		.project-info {
-			padding: var(--spacing-md);
-			background: #ffffff;
-		}
-		
-		.project-info h3 {
-			color: #1a1a1a;
-			margin-bottom: var(--spacing-sm);
-			font-size: 1.25rem;
-			font-weight: 700;
-		}
-		
-		.project-info p {
-			color: #4a4a4a;
-			line-height: 1.6;
-			margin-bottom: var(--spacing-sm);
-		}
-		
-		.project-tags {
 			display: flex;
-			flex-wrap: wrap;
-			gap: 0.5rem;
-			margin-top: var(--spacing-sm);
+			flex-direction: column;
+			justify-content: center;
+			gap: 1rem;
+			padding: 1.25rem;
 		}
-		
-		.tag {
-			display: inline-block;
-			padding: 0.25rem 0.75rem;
-			background: var(--accent-color);
-			color: var(--text-light);
-			border-radius: var(--radius-sm);
-			font-size: 0.85rem;
-			font-weight: 600;
+
+		.project-info h3 {
+			font-size: 1.25rem;
 		}
-		
-		.project-link {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.5rem;
-			color: var(--text-light);
-			background: var(--accent-color);
-			text-decoration: none;
-			font-weight: 600;
-			margin-top: var(--spacing-sm);
-			transition: var(--transition-base);
-			white-space: nowrap;
-			padding: 0.75rem 1.5rem;
-			border-radius: var(--radius-md);
-			box-shadow: 0 2px 8px rgba(189, 161, 19, 0.3);
+
+		.project-info p {
+			color: var(--text-secondary);
 		}
-		
-		.project-link:hover {
-			background: #d4b514;
-			transform: translateY(-2px);
-			box-shadow: 0 4px 12px rgba(189, 161, 19, 0.4);
+
+		.project-info .tag {
+			background: var(--ivory);
 		}
-		
-		.back-link {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.5rem;
-			padding: var(--spacing-md) var(--spacing-lg);
-			background: var(--secondary-color);
-			color: var(--bg-primary);
-			text-decoration: none;
-			border-radius: var(--radius-md);
-			font-weight: 700;
-			margin: var(--spacing-xl) auto;
-			transition: var(--transition-base);
+
+		.project-info .website-link {
+			align-self: flex-start;
+			margin-top: 0;
 		}
-		
-		.back-link:hover {
-			background: #d4b514;
-			transform: translateX(-5px);
-		}
-		
-		.back-container {
-			text-align: center;
-			padding: var(--spacing-xl) 0;
-		}
-		
-		/* Footer Styles */
-		.footer {
-			background: var(--bg-dark);
-			color: var(--text-light);
-			padding: var(--spacing-lg) 0 var(--spacing-md);
-		}
-		
-		.footer-content {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-			gap: var(--spacing-lg);
-			margin-bottom: var(--spacing-md);
-		}
-		
-		.footer-logo {
-			height: 60px;
-			width: auto;
-			margin-bottom: var(--spacing-sm);
-		}
-		
-		.footer-brand p,
-		.footer-contact p {
-			color: #999;
-			margin: 0.5rem 0;
-		}
-		
-		.footer-links h4,
-		.footer-contact h4 {
-			color: var(--text-light);
-			margin-bottom: var(--spacing-sm);
-			font-size: 1.1rem;
-		}
-		
-		.footer-links ul {
-			list-style: none;
-			padding: 0;
-			margin: 0;
-		}
-		
-		.footer-links a {
-			color: #999;
-			text-decoration: none;
-			display: block;
-			padding: 0.5rem 0;
-			transition: color 0.3s ease;
-		}
-		
-		.footer-links a:hover {
-			color: var(--accent-color);
-		}
-		
-		.footer-bottom {
-			text-align: center;
-			padding-top: var(--spacing-md);
-			border-top: 1px solid rgba(255, 255, 255, 0.1);
-			color: #666;
-		}
-		
-		@media (max-width: 768px) {
-			.navbar .container {
-				padding: 0 1rem;
+
+		@media (max-width: 520px) {
+			.project-card {
+				grid-template-columns: minmax(0, 1fr);
 			}
-			
-			.nav-toggle {
-				display: flex;
-			}
-			
-			.nav-menu {
-				position: absolute;
-				top: 100%;
-				left: 0;
-				right: 0;
-				background: white;
-				flex-direction: column;
-				gap: 0;
-				padding: 1rem;
-				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-				display: none;
-			}
-			
-			.nav-menu.active {
-				display: flex;
-			}
-			
-			.nav-item {
-				width: 100%;
-			}
-			
-			.nav-link {
-				display: block;
-				padding: 1rem;
-			}
-			
-			.design-section {
-				padding: calc(var(--spacing-lg) + 70px) 0 var(--spacing-md);
-			}
-			
-			.design-header h1 {
-				font-size: 2rem;
-			}
-			
-			.category-title {
-				font-size: 1.5rem;
-			}
-			
-			.projects-grid {
-				grid-template-columns: 1fr;
-			}
-			
+
 			.preview-image {
-				height: 250px;
+				height: auto;
+				max-height: 24rem;
 			}
-			
-			.footer-content {
-				grid-template-columns: 1fr;
-				gap: var(--spacing-md);
+
+			video.preview-image {
+				object-fit: contain;
 			}
 		}
 	</style>
 </head>
-
 <body>
-	<!-- Navigation -->
-	<nav class="navbar">
+	<nav id="proyectos" class="navbar project-nav" aria-label="Navegación de diseño gráfico">
 		<div class="container">
-			<a href="index.html" class="nav-brand">
-				<img src="img/milogo/horizontal.png" alt="P3L1CO" class="brand-logo">
+			<a class="back-link" href="index.html#servicios">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20 12H4m7-7-7 7 7 7"/>
+				</svg>
+				<span>Volver a servicios</span>
 			</a>
-			<button class="nav-toggle" aria-label="Toggle navigation">
-				<span></span>
-				<span></span>
-				<span></span>
-			</button>
-			<ul class="nav-menu">
-				<li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
-				<li class="nav-item"><a href="index.html#proyectos" class="nav-link">Proyectos</a></li>
-				<li class="nav-item"><a href="index.html#servicios" class="nav-link">Servicios</a></li>
-				<li class="nav-item"><a href="index.html#habilidades" class="nav-link">Habilidades</a></li>
-				<li class="nav-item"><a href="index.html#contacto" class="nav-link">Contacto</a></li>
-			</ul>
+			<a href="index.html" aria-label="Inicio de Wilmer Pelicó">
+				<img class="logo-nav" src="img/milogo/horizontal.webp" width="540" height="169" alt="Wilmer Pelicó">
+			</a>
 		</div>
 	</nav>
+	<script>
+		if (location.hash === '#proyectos') {
+			const volver = document.querySelector('.back-link');
+			volver.href = 'index.html#proyectos';
+			volver.querySelector('span').textContent = 'Volver a proyectos';
+		}
+	</script>
 
-	<!-- Main Content -->
-	<main class="design-section">
+	<main class="project-detail">
 		<div class="container">
-			<header class="design-header">
-				<h1>Diseño Gráfico & Multimedia</h1>
-				<p>
-					Animaciones profesionales, identidad visual y desarrollo creativo. 
+			<header class="project-header">
+				<h1>Diseño Gráfico &amp; Multimedia</h1>
+				<p class="project-subtitle">
+					Animaciones profesionales, identidad visual y desarrollo creativo.
 					Combinando diseño, tecnología y movimiento para comunicar ideas de forma efectiva.
 				</p>
 			</header>
 
 			<!-- Sección de Animaciones -->
 			<section class="category-section">
-				<h2 class="category-title">Animaciones & Motion Graphics</h2>
+				<h2 class="category-title">Animaciones &amp; Motion Graphics</h2>
 				<p class="category-description">
 					Animaciones de logotipos y motion graphics creados en After Effects, Illustrator y Photoshop
 				</p>
-				
+
 				<div class="projects-grid">
 					<!-- Proyecto 1: Animación TikTok -->
 					<article class="project-card">
-						<a href="https://vm.tiktok.com/ZMDLKsrcN/" target="_blank" class="preview-container">
-						<div class="preview-image">
-							<video autoplay loop muted playsinline>
+						<a href="https://vm.tiktok.com/ZMDLKsrcN/" target="_blank" rel="noopener" class="preview-container" aria-label="Ver animación de logotipo en TikTok">
+							<video class="preview-image" width="576" height="1024" autoplay loop muted playsinline>
 								<source src="img/videos/animacion1.mp4" type="video/mp4">
 							</video>
-							</div>
-							<div class="preview-overlay">
-								<div class="preview-play-icon">
-									<svg viewBox="0 0 24 24">
-										<path d="M8 5v14l11-7z"/>
-									</svg>
-								</div>
-							</div>
+							<span class="preview-overlay" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+							</span>
 						</a>
 						<div class="project-info">
 							<h3>Animación de Logotipo</h3>
@@ -563,8 +195,7 @@
 								<span class="tag">Illustrator</span>
 								<span class="tag">Motion Graphics</span>
 							</div>
-							<br>
-							<a href="https://vm.tiktok.com/ZMDLKsrcN/" target="_blank" class="service-cta btn-primary" style="color: var(--text-secondary);">
+							<a href="https://vm.tiktok.com/ZMDLKsrcN/" target="_blank" rel="noopener" class="website-link">
 								Ver en TikTok →
 							</a>
 						</div>
@@ -572,19 +203,13 @@
 
 					<!-- Proyecto 2: Animación TikTok -->
 					<article class="project-card">
-						<a href="https://vm.tiktok.com/ZMDLKx2Ba/" target="_blank" class="preview-container">
-						<div class="preview-image">
-							<video autoplay loop muted playsinline>
+						<a href="https://vm.tiktok.com/ZMDLKx2Ba/" target="_blank" rel="noopener" class="preview-container" aria-label="Ver animación de marca en TikTok">
+							<video class="preview-image" width="544" height="960" autoplay loop muted playsinline>
 								<source src="img/videos/animacion2.mp4" type="video/mp4">
 							</video>
-							</div>
-							<div class="preview-overlay">
-								<div class="preview-play-icon">
-									<svg viewBox="0 0 24 24">
-										<path d="M8 5v14l11-7z"/>
-									</svg>
-								</div>
-							</div>
+							<span class="preview-overlay" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+							</span>
 						</a>
 						<div class="project-info">
 							<h3>Animación de Marca</h3>
@@ -594,8 +219,7 @@
 								<span class="tag">Photoshop</span>
 								<span class="tag">Branding</span>
 							</div>
-							<br>
-							<a href="https://vm.tiktok.com/ZMDLKx2Ba/" target="_blank" class="service-cta btn-primary" style="color: var(--text-secondary);">
+							<a href="https://vm.tiktok.com/ZMDLKx2Ba/" target="_blank" rel="noopener" class="website-link">
 								Ver en TikTok →
 							</a>
 						</div>
@@ -609,23 +233,15 @@
 				<p class="category-description">
 					Tarjetas digitales y experiencias web personalizadas desarrolladas con HTML, CSS y JavaScript puro
 				</p>
-				
+
 				<div class="projects-grid">
 					<!-- Proyecto 3: Tarjeta Digital Boda -->
 					<article class="project-card">
-						<a href="https://axel-y-stephanie.web.app/01" target="_blank" class="preview-container">
-						<div class="preview-image">
-							<img src="img/proyectos/diseno/photo_wa.jpg" alt="Invitación Digital de Boda">
-							</div>
-							<div class="preview-overlay">
-								<div class="preview-play-icon">
-									<svg viewBox="0 0 24 24">
-										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-										<polyline points="15 3 21 3 21 9"></polyline>
-										<line x1="10" y1="14" x2="21" y2="3"></line>
-									</svg>
-								</div>
-							</div>
+						<a href="https://axel-y-stephanie.web.app/01" target="_blank" rel="noopener" class="preview-container" aria-label="Abrir invitación digital de boda">
+							<img class="preview-image" src="img/proyectos/diseno/photo_wa.jpg" width="600" height="800" alt="Invitación Digital de Boda" loading="lazy" decoding="async">
+							<span class="preview-overlay" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+							</span>
 						</a>
 						<div class="project-info">
 							<h3>Invitación Digital de Boda</h3>
@@ -636,8 +252,7 @@
 								<span class="tag">JavaScript</span>
 								<span class="tag">Responsive</span>
 							</div>
-							<br>
-							<a href="https://axel-y-stephanie.web.app/01" target="_blank" class="service-cta btn-primary" style="color: var(--text-secondary);">
+							<a href="https://axel-y-stephanie.web.app/01" target="_blank" rel="noopener" class="website-link">
 								Abrir Sitio →
 							</a>
 						</div>
@@ -645,19 +260,11 @@
 
 					<!-- Proyecto 4: Tarjeta Digital -->
 					<article class="project-card">
-						<a href="https://boda-carlosyjosselin.web.app" target="_blank" class="preview-container">
-						<div class="preview-image">
-							<img src="img/proyectos/diseno/photo_wa2.jpg" alt="Invitación Digital Personalizada">
-							</div>
-							<div class="preview-overlay">
-								<div class="preview-play-icon">
-									<svg viewBox="0 0 24 24">
-										<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-										<polyline points="15 3 21 3 21 9"></polyline>
-										<line x1="10" y1="14" x2="21" y2="3"></line>
-									</svg>
-								</div>
-							</div>
+						<a href="https://boda-carlosyjosselin.web.app" target="_blank" rel="noopener" class="preview-container" aria-label="Abrir invitación digital personalizada">
+							<img class="preview-image" src="img/proyectos/diseno/photo_wa2.jpg" width="600" height="800" alt="Invitación Digital Personalizada" loading="lazy" decoding="async">
+							<span class="preview-overlay" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+							</span>
 						</a>
 						<div class="project-info">
 							<h3>Invitación Digital Personalizada</h3>
@@ -668,53 +275,22 @@
 								<span class="tag">JavaScript</span>
 								<span class="tag">UI/UX</span>
 							</div>
-							<br>
-							<a href="https://boda-carlosyjosselin.web.app" target="_blank" class="service-cta btn-primary" style="color: var(--text-secondary);">
+							<a href="https://boda-carlosyjosselin.web.app" target="_blank" rel="noopener" class="website-link">
 								Abrir Sitio →
 							</a>
 						</div>
 					</article>
 				</div>
 			</section>
-
-			<!-- Back to Home -->
-			<div class="back-container">
-				<a href="index.html#servicios" class="service-cta btn-primary" style="color: var(--text-secondary);">
-					← Volver a Servicios
-				</a>
-			</div>
 		</div>
 	</main>
 
-	<!-- Footer -->
 	<footer class="footer">
 		<div class="container">
 			<div class="footer-bottom">
-				<p>&copy; 2025 Wilmer Pelicó. Todos los derechos reservados.</p>
+				<p>&copy; 2026 Wilmer Pelicó. Todos los derechos reservados.</p>
 			</div>
 		</div>
 	</footer>
-
-	<!-- Navigation Script -->
-	<script>
-		// Mobile menu toggle
-		const navToggle = document.querySelector('.nav-toggle');
-		const navMenu = document.querySelector('.nav-menu');
-
-		if (navToggle) {
-			navToggle.addEventListener('click', () => {
-				navMenu.classList.toggle('active');
-				navToggle.classList.toggle('active');
-			});
-		}
-
-		// Close menu when clicking outside
-		document.addEventListener('click', (e) => {
-			if (!e.target.closest('.navbar')) {
-				navMenu.classList.remove('active');
-				navToggle.classList.remove('active');
-			}
-		});
-	</script>
 </body>
 </html>

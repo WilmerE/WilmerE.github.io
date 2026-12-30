@@ -1,29 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-	<style>
-	.svg-hero-anim {
-		transform-origin: 50% 50%;
-		opacity: 0;
-		transform: scale(0) rotate(-90deg);
-		transition:
-			opacity 0.4s cubic-bezier(.77,0,.18,1.01),
-			transform 2.2s cubic-bezier(.77,0,.18,1.01);
-	}
-	.svg-hero-anim.active {
-		opacity: 1;
-		transform: scale(1) rotate(360deg);
-	}
-	.svg-hero-anim polygon {
-		transition: all 2.2s cubic-bezier(.77,0,.18,1.01);
-	}
-	</style>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="description" content="Wilmer Pelicó - Arquitecto de Software & Desarrollador Full-Stack. Especializado en diseño de arquitecturas sólidas, sistemas de videovigilancia y desarrollo web. Diseño primero, código después.">
 	<meta name="keywords" content="arquitecto de software, desarrollador full-stack, diseño de sistemas, arquitectura de software, videovigilancia, diseño gráfico, bases de datos">
 	<meta name="author" content="Wilmer Pelicó">
-	<meta name="theme-color" content="#003770">
+	<meta name="theme-color" content="#0F1739">
 	
 	<!-- Open Graph Meta Tags -->
 	<meta property="og:title" content="Wilmer Pelicó - Arquitecto de Software & Full-Stack Developer">
@@ -38,156 +21,122 @@
 	<meta name="twitter:description" content="Especializado en diseño de arquitecturas sólidas y sistemas de videovigilancia profesional">
 	
 	<title>Wilmer Pelicó - Portfolio</title>
-	<link rel="stylesheet" type="text/css" href="css/estilos.css">
+	<link rel="stylesheet" type="text/css" href="css/estilos.css?v=17">
 	<link rel="icon" href="img/favicon.ico" type="image/png">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<style>
-	.svg-hero-anim {
-		transform-origin: 50% 50%;
-		opacity: 0;
-		transform: scale(0) rotate(-90deg);
-		transition: opacity 0.4s, transform 2.2s cubic-bezier(.77,0,.18,1.01);
-	}
-	.svg-hero-anim.active {
-		opacity: 1;
-		transform: scale(1) rotate(360deg);
-	}
-	.svg-hero-anim polygon {
-		transition: all 2.2s cubic-bezier(.77,0,.18,1.01);
-	}
-	</style>
+	<script src="js/habilidades-modern.js?v=9" defer></script>
 </head>
 <body>
 	<!-- Navigation -->
-	<nav class="navbar" role="navigation" aria-label="main navigation">
+	<nav class="navbar portfolio-nav" aria-label="Navegación principal">
 		<div class="nav-container">
 			<div class="logo">
 				<a href="#inicio" aria-label="Inicio">
-					<img src="img/milogo/horizontal.png" alt="Wilmer Pelicó" class="logo-nav">
+					<img src="img/milogo/horizontal.webp" width="540" height="169" alt="Wilmer Pelicó" class="logo-nav">
 				</a>
 			</div>
-			<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+			<button class="menu-toggle" aria-label="Menú" aria-controls="main-menu" aria-expanded="false">
 				<span></span>
 				<span></span>
 				<span></span>
 			</button>
-			<ul class="nav-menu">
-				<li><a href="#inicio">Inicio</a></li>
+			<ul class="nav-menu" id="main-menu">
+				<li><a href="#clientes">Clientes</a></li>
 				<li><a href="#habilidades-section">Habilidades</a></li>
 				<li><a href="#proyectos">Proyectos</a></li>
 				<li><a href="#servicios">Servicios</a></li>
 				<li><a href="#acerca">Acerca de</a></li>
-				<li><a href="#clientes">Clientes</a></li>
-				<li><a href="#contacto">Contacto</a></li>
+				<li><a href="#contacto" class="nav-contact">Contacto
+					<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 19 19 5M6 5h13v13"/>
+					</svg>
+				</a></li>
 			</ul>
 		</div>
 	</nav>
 	
-	<main>
-		<!-- Hero Section -->
-		<section id="inicio" class="hero-section">
-			<div class="hero-container">
-				<div class="hero-content fade-in">
-					<div class="greeting">
-						<h1 class="hero-title">¡Hola! 👋</h1>
-						<h2 class="hero-subtitle">Soy <span class="highlight">Wilmer Pelicó</span></h2>
-					</div>
-					<div id="typed-strings" style="display: none;">
-						<h2>Arquitecto de Software</h2>
-						<h2>Desarrollador Full-Stack</h2>
-						<h2>Especialista en Videovigilancia</h2>
-						<h2>Diseñador Gráfico</h2>
-					</div>
-					<span class="typed-text" id="typed"></span>
-					
-					<p class="hero-description">
-						Diseño arquitecturas sólidas antes de escribir código. Especializado en sistemas
-						de seguridad, desarrollo full-stack y soluciones tecnológicas con bases bien estructuradas.
-					</p>
-					
-					<div class="cta-buttons">
-						<a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
-						<a href="#contacto" class="btn btn-secondary">Contactar</a>
-						<a href="alianza.html" class="service-cta btn-accent" target="_blank" style="margin-top:1rem;display:inline-block;">Ver Alianza Hikvision & Kemik</a>
-					</div>
-				</div>
-				
-				<div class="hero-visual">
-					<div class="profile-card">
-						<div class="card-glow"></div>
-						<div class="profile-image">
-							<svg id="Layer_1" class="svg-hero-anim" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 2479.05 1816.61">
-							<defs>
-								<style>
-								.cls-1 {
-									fill: #fff;
-									stroke-width: 0px;
-								}
-								</style>
-							</defs>
-							<g id="W_final" data-name="W final">
-									<g>
-									<polygon id="Shape_init" data-name="Shape init" class="cls-1" points="453.71 907.39 976.58 907.39 715.15 454.57 453.71 907.39"/>
-									<polygon id="Shape_init-2" data-name="Shape init" class="cls-1" points="976.58 907.39 1499.45 907.39 1238.01 454.57 976.58 907.39"/>
-									<polygon id="Shape_init-3" data-name="Shape init" class="cls-1" points="715.15 1360.2 1238.01 1360.2 976.58 907.39 715.15 1360.2"/>
-									<polygon id="Shape_init-4" data-name="Shape init" class="cls-1" points="1238.01 1360.2 1760.88 1360.2 1499.45 907.39 1238.01 1360.2"/>
-									<polygon id="Shape_init-5" data-name="Shape init" class="cls-1" points="453.71 907.39 976.58 907.39 715.15 1360.2 453.71 907.39"/>
-									<polygon id="Shape_init-6" data-name="Shape init" class="cls-1" points="1499.45 907.39 2022.32 907.39 1760.88 454.57 1499.45 907.39"/>
-									<polygon id="Shape_init-7" data-name="Shape init" class="cls-1" points="1499.45 907.39 2022.32 907.39 1760.88 1360.2 1499.45 907.39"/>
-									</g>
-							</g>
-							<script>
-							// --- SVG HERO ANIMATION ---
-							window.addEventListener('DOMContentLoaded', () => {
-								const svg = document.querySelector('.svg-hero-anim');
-								const polygons = svg.querySelectorAll('polygon');
-								// Polígonos y sus puntos finales
-								const finalPoints = Array.from(polygons).map(p => p.getAttribute('points').trim().split(' ').map(pt => pt.split(',').length === 2 ? pt.split(',') : pt.split(' ')).flat().map(Number));
-									// Centro del SVG
-									const cx = 1238.01, cy = 907.39, r = 80;
-								// Generar puntos de círculo pequeño en el centro para cada polígono
-								function circlePoints(n, cx, cy, r) {
-									const arr = [];
-									for (let i = 0; i < n; i++) {
-										const angle = (2 * Math.PI * i) / n;
-										arr.push([
-											(cx + r * Math.cos(angle)).toFixed(2),
-											(cy + r * Math.sin(angle)).toFixed(2)
-										]);
-									}
-									return arr;
-								}
-								// Inicializar todos los polígonos como círculo pequeño
-								polygons.forEach((poly, i) => {
-									const n = finalPoints[i].length / 2;
-									const pts = circlePoints(n, cx, cy, r).map(pair => pair.join(',')).join(' ');
-									poly.setAttribute('points', pts);
-								});
-								// Activar animación de escala y rotación
-											setTimeout(() => svg.classList.add('active'), 100);
-											// Morph a la forma final
-											setTimeout(() => {
-												polygons.forEach((poly, i) => {
-													poly.setAttribute('points', finalPoints[i].reduce((acc, val, idx) => {
-														if (idx % 2 === 0) return acc + (acc ? ' ' : '') + val + ',';
-														else return acc + val;
-													}, ''));
-												});
-											}, 1200);
-							});
-							</script>
+	<main id="inicio">
+		<section id="clientes" class="clients-section" aria-labelledby="clients-title">
+			<div class="clients-viewport" tabindex="0" role="group" aria-label="Logos de clientes. Usa las flechas para mover, más y menos para el zoom y cero para restablecer.">
+				<div class="clients-orbit-container">
+					<svg class="orbit-lines" viewBox="0 0 1200 640" preserveAspectRatio="none" fill="none" aria-hidden="true">
+						<ellipse cx="600" cy="320" rx="492" ry="218" transform="rotate(-9 600 320)"/>
+						<ellipse cx="600" cy="320" rx="479" ry="225" transform="rotate(12 600 320)"/>
+						<ellipse cx="600" cy="320" rx="544" ry="246" stroke-dasharray="3 7" transform="rotate(-4 600 320)"/>
+					</svg>
+					<div class="clients-heading">
+						<h1 id="clients-title">Clientes <em>&amp; colaboraciones</em></h1>
+						<span class="move-hint" aria-hidden="true">
+							<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>
 							</svg>
-						</div>
+							Arrastra para mover
+						</span>
 					</div>
+					<a class="client-link client-publiprim" href="https://www.facebook.com/p/Publiprim-Gualán-Nuevo-100088903536681/" target="_blank" rel="noopener" title="Publiprim - Gualán, Zacapa" draggable="false">
+						<img src="img/clients/web/publiprim-small.webp" srcset="img/clients/web/publiprim-small.webp 256w, img/clients/web/publiprim.webp 480w"
+							sizes="(max-width: 800px) 16vw, min(8vw, 116px)" width="480" height="480" alt="Publiprim" draggable="false">
+					</a>
+					<a class="client-link client-vconnection" href="https://www.facebook.com/vconnectiongt" target="_blank" rel="noopener" title="VConnection - Gualán, Zacapa" draggable="false">
+						<img src="img/clients/web/vconnection-small.webp" srcset="img/clients/web/vconnection-small.webp 256w, img/clients/web/vconnection.webp 480w"
+							sizes="(max-width: 800px) 20vw, min(10vw, 144px)" width="480" height="480" alt="VConnection de Gualán, Zacapa" draggable="false">
+					</a>
+					<a class="client-link client-pyd" href="https://www.pazydesarrollo.org/tag/guatemala/" target="_blank" rel="noopener" title="Paz y Desarrollo - Camotán, Chiquimula" draggable="false">
+						<img src="img/clients/web/pyd-small.webp" srcset="img/clients/web/pyd-small.webp 264w, img/clients/web/pyd.webp 495w"
+							sizes="(max-width: 800px) 20vw, min(11vw, 158px)" width="495" height="480" alt="Paz y Desarrollo" draggable="false">
+					</a>
+					<a class="client-link client-noovi" href="https://www.facebook.com/p/NOOVI-61552535830528/" target="_blank" rel="noopener" title="NOOVI - Ciudad de Guatemala" draggable="false">
+						<img src="img/clients/web/noovi-small.webp" srcset="img/clients/web/noovi-small.webp 256w, img/clients/web/noovi.webp 480w"
+							sizes="(max-width: 800px) 20vw, min(11vw, 158px)" width="480" height="480" alt="NOOVI" draggable="false">
+					</a>
+					<a class="client-link client-nilas" href="https://www.facebook.com/people/Antojitos-Nila/100090865495472/" target="_blank" rel="noopener" title="Antojitos Nila's - Indiana EEUU" draggable="false">
+						<img src="img/clients/web/nilas-small.webp" srcset="img/clients/web/nilas-small.webp 231w, img/clients/web/nilas.webp 433w"
+							sizes="(max-width: 800px) 17vw, min(9vw, 130px)" width="433" height="480" alt="Antojitos Nila's" draggable="false">
+					</a>
+					<a class="client-link client-colegio" href="https://www.facebook.com/MonsenorAnibalGualan/?locale=es_LA" target="_blank" rel="noopener" title="Colegio Monseñor - Gualán" draggable="false">
+						<img src="img/clients/web/logo_colegio-small.webp" srcset="img/clients/web/logo_colegio-small.webp 256w, img/clients/web/logo_colegio.webp 480w"
+							sizes="(max-width: 800px) 16vw, min(8vw, 116px)" width="480" height="480" alt="Colegio Monseñor" draggable="false">
+					</a>
+					<a class="client-link client-express" href="https://maps.app.goo.gl/yPdkCx9bRygLJVsZ8" target="_blank" rel="noopener" title="Pollo Express - Chiquimula" draggable="false">
+						<img src="img/clients/web/pexpress-small.webp" srcset="img/clients/web/pexpress-small.webp 256w, img/clients/web/pexpress.webp 480w"
+							sizes="(max-width: 800px) 18vw, min(10vw, 144px)" width="480" height="480" alt="Pollo Express" draggable="false">
+					</a>
+					<a class="client-link client-medida" href="https://www.facebook.com/p/A-tu-medida-100088413471649/" target="_blank" rel="noopener" title="A tu medida" draggable="false">
+						<img src="img/clients/web/logo_zapateria-small.webp" srcset="img/clients/web/logo_zapateria-small.webp 256w, img/clients/web/logo_zapateria.webp 480w"
+							sizes="(max-width: 800px) 16vw, min(8vw, 116px)" width="480" height="480" alt="A tu medida" draggable="false">
+					</a>
+					<span class="client-link client-bella" title="Bella Studio">
+						<img src="img/clients/web/bella-studio-small.webp" srcset="img/clients/web/bella-studio-small.webp 256w, img/clients/web/bella-studio.webp 480w"
+							sizes="(max-width: 800px) 22vw, min(11vw, 158px)" width="480" height="480" alt="Bella Studio" draggable="false">
+					</span>
+					<span class="client-link client-vs" title="V&amp;S Inversiones">
+						<img src="img/clients/web/vs-inversiones.webp" width="256" height="256" alt="V&amp;S Inversiones" draggable="false">
+					</span>
+					<a class="client-link client-elegant" href="https://www.facebook.com/p/Detalles-y-Eventos-Elegant-100063588281149/" target="_blank" rel="noopener" title="Eventos Elegant - Gualán, Zacapa" draggable="false">
+						<img src="img/clients/web/eelegant-small.webp" srcset="img/clients/web/eelegant-small.webp 256w, img/clients/web/eelegant.webp 480w"
+							sizes="(max-width: 800px) 20vw, min(11vw, 158px)" width="480" height="480" alt="Eventos Elegant" draggable="false">
+					</a>
 				</div>
 			</div>
-			<div class="scroll-indicator">
-				<span>Scroll</span>
-				<div class="mouse"></div>
+			<div class="clients-controls" role="group" aria-label="Vista de clientes" hidden>
+				<button type="button" data-action="out" aria-label="Alejar" title="Alejar">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+				</button>
+				<output aria-label="Zoom">100%</output>
+				<button type="button" data-action="in" aria-label="Acercar" title="Acercar">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+				</button>
+				<button type="button" data-action="reset" aria-label="Restablecer vista" title="Restablecer vista">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>
+				</button>
+				<button type="button" data-action="motion" aria-label="Pausar animación" title="Pausar animación">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path class="pause-icon" d="M8 5v14M16 5v14"/>
+						<path class="play-icon" d="M6 4l13 8-13 8Z"/>
+					</svg>
+				</button>
 			</div>
 		</section>
-		
+
 		<!-- Skills Section -->
 		<section id="habilidades-section" class="skills-section">
 			<div class="container">
@@ -227,55 +176,101 @@
 		<section id="proyectos" class="projects-section">
 			<div class="container">
 				<h2 class="section-title">Proyectos Destacados</h2>
-				<p class="section-subtitle">Algunos de mis trabajos recientes</p>
+				<p class="section-subtitle">Algunos de mis trabajos de desarrollo y diseño</p>
 				
 				<div class="projects-grid">
-					<article class="project-card">
-						<div class="project-image">
-							<img src="img/proyectos/01/dashboard1.jpg" alt="Sistema Publiprim" loading="lazy">
-							<div class="project-overlay">
-								<div class="project-links">
-									<a href="proyecto-publiprim.html" target="_blank" class="project-link" aria-label="Ver proyecto">
-										<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-											<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-											<polyline points="15 3 21 3 21 9"/>
-											<line x1="10" y1="14" x2="21" y2="3"/>
-										</svg>
-									</a>
-								</div>
-							</div>
-						</div>
+					<a class="project-card" href="proyecto-publiprim.html" target="_blank" rel="noopener" aria-labelledby="titulo-publiprim">
+						<img class="project-cover" src="img/proyectos/01/pendientes-960.webp" srcset="img/proyectos/01/pendientes-512.webp 512w, img/proyectos/01/pendientes-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Lista de pedidos pendientes de Publiprim" loading="lazy" decoding="async" fetchpriority="low">
 						<div class="project-info">
-							<h3>Sistema Publiprim</h3>
-							<p>Sistema de gestión de pedidos para imprenta con arquitectura MVC, WebSockets en tiempo real y sistema de roles</p>
+							<h3 id="titulo-publiprim">Sistema Publiprim
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Gestión de pedidos, cotizaciones y cobros para una imprenta, con seguimiento en tiempo real.</p>
 							<div class="project-tags">
 								<span class="tag">PHP</span>
 								<span class="tag">MySQL</span>
 								<span class="tag">WebSocket</span>
-								<span class="tag">jQuery</span>
-								<span class="tag">MVC</span>
+								<span class="tag">Chart.js</span>
 							</div>
 						</div>
-					</article>
-					
-					<article class="project-card">
-						<div class="project-image">
-							<img src="img/proyectos/02/miniatura.png" alt="Sistema de Seguridad Integrado" loading="lazy">
-							<div class="project-overlay">
-								<div class="project-links">
-									<a href="proyecto-seguridad.html" target="_blank" class="project-link" aria-label="Ver proyecto">
-										<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-											<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-											<polyline points="15 3 21 3 21 9"/>
-											<line x1="10" y1="14" x2="21" y2="3"/>
-										</svg>
-									</a>
-								</div>
-							</div>
-						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-tienda-publiprim.html" target="_blank" rel="noopener" aria-labelledby="titulo-tienda-publiprim">
+						<img class="project-cover" src="img/proyectos/tienda-publiprim/inicio-960.webp" srcset="img/proyectos/tienda-publiprim/inicio-512.webp 512w, img/proyectos/tienda-publiprim/inicio-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Portada de la tienda con productos de impresión en gran formato" loading="lazy" decoding="async" fetchpriority="low">
 						<div class="project-info">
-							<h3>Sistema de Seguridad Integrado</h3>
-							<p>Videovigilancia, detección de intrusos y respaldo eléctrico para protección total 24/7</p>
+							<h3 id="titulo-tienda-publiprim">Tienda Publiprim
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Prototipo de tienda para elegir materiales, configurar medidas y adjuntar diseños para impresión.</p>
+							<div class="project-tags">
+								<span class="tag">PHP</span>
+								<span class="tag">JavaScript</span>
+								<span class="tag">Bootstrap</span>
+								<span class="tag">Swiper</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-parroquia.html" target="_blank" rel="noopener" aria-labelledby="titulo-parroquia">
+						<img class="project-cover" src="img/proyectos/parroquia/portal-960.webp" srcset="img/proyectos/parroquia/portal-512.webp 512w, img/proyectos/parroquia/portal-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="672" alt="Portal de la parroquia con la fotografía del templo de Gualán" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-parroquia">Parroquia San Miguel Arcángel
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Sistema de constancias y portal público con horarios de misas y anuncios para la comunidad de Gualán, Zacapa.</p>
+							<div class="project-tags">
+								<span class="tag">PHP</span>
+								<span class="tag">MySQL</span>
+								<span class="tag">JavaScript</span>
+								<span class="tag">FPDF</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-camotan.html" target="_blank" rel="noopener" aria-labelledby="titulo-camotan">
+						<img class="project-cover" src="img/proyectos/camotan/portada-960.webp" srcset="img/proyectos/camotan/portada-512.webp 512w, img/proyectos/camotan/portada-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Tres pantallas del formulario móvil de Paz y Desarrollo" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-camotan">
+								<span>Formulario para auditoría <small class="project-audience">(Dirigido a personas analfabetas)</small></span>
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Encuesta de Paz y Desarrollo sobre seguridad alimentaria en Camotán, con preguntas en audio y respuestas ilustradas.</p>
+							<div class="project-tags">
+								<span class="tag">PHP</span>
+								<span class="tag">MariaDB</span>
+								<span class="tag">jQuery</span>
+								<span class="tag">DataTables</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-seguridad.html" target="_blank" rel="noopener" aria-labelledby="titulo-seguridad">
+						<img class="project-cover" src="img/proyectos/02/miniatura.webp" srcset="img/proyectos/02/miniatura-512.webp 512w, img/proyectos/02/miniatura.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Sistema de seguridad integrado" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-seguridad">Sistema de Seguridad Integrado
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Videovigilancia, detección de intrusos y respaldo eléctrico para protección total 24/7.</p>
 							<div class="project-tags">
 								<span class="tag">Hikvision</span>
 								<span class="tag">Cámaras IP</span>
@@ -283,26 +278,19 @@
 								<span class="tag">UPS</span>
 							</div>
 						</div>
-					</article>
-					
-					<article class="project-card">
-						<div class="project-image">
-							<img src="img/proyectos/03/topology.jpg" alt="Simulación 3D de Cámaras" loading="lazy">
-							<div class="project-overlay">
-								<div class="project-links">
-									<a href="proyecto-simulacion.html" target="_blank" class="project-link" aria-label="Ver proyecto">
-										<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-											<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-											<polyline points="15 3 21 3 21 9"/>
-											<line x1="10" y1="14" x2="21" y2="3"/>
-										</svg>
-									</a>
-								</div>
-							</div>
-						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-simulacion.html" target="_blank" rel="noopener" aria-labelledby="titulo-simulacion">
+						<img class="project-cover" src="img/proyectos/03/topology.webp" srcset="img/proyectos/03/topology-512.webp 512w, img/proyectos/03/topology.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="540" alt="Simulación de la cobertura de cámaras de seguridad" loading="lazy" decoding="async" fetchpriority="low">
 						<div class="project-info">
-							<h3>Simulación 3D de Cámaras de Seguridad</h3>
-							<p>Planificación técnica previa con modelado 3D del terreno y simulación de vistas para optimizar cobertura</p>
+							<h3 id="titulo-simulacion">Simulación 3D de Cámaras de Seguridad
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Planificación técnica previa con modelado 3D del terreno y simulación de vistas para optimizar la cobertura.</p>
 							<div class="project-tags">
 								<span class="tag">Modelado 3D</span>
 								<span class="tag">Simulación</span>
@@ -310,95 +298,195 @@
 								<span class="tag">Planificación</span>
 							</div>
 						</div>
-					</article>
+					</a>
+
+					<a class="project-card" href="diseno-grafico.html#proyectos" target="_blank" rel="noopener" aria-labelledby="titulo-diseno">
+						<img class="project-cover" src="img/proyectos/diseno/banner-960.webp" srcset="img/proyectos/diseno/banner-512.webp 512w, img/proyectos/diseno/banner-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Logotipo de P3L1CO entre un pincel y una mano robótica" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-diseno">Diseño Gráfico &amp; Multimedia
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Animaciones de marca e invitaciones digitales de boda con cuenta regresiva, mapa y confirmación de asistencia.</p>
+							<div class="project-tags">
+								<span class="tag">After Effects</span>
+								<span class="tag">Illustrator</span>
+								<span class="tag">Photoshop</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card" href="playlist/index.html" target="_blank" rel="noopener" aria-labelledby="titulo-playlist">
+						<img class="project-cover" src="img/proyectos/playlist/portada-960.webp" srcset="img/proyectos/playlist/portada-512.webp 512w, img/proyectos/playlist/portada-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Reproductor web de la Playlist de Adoración" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-playlist">Playlist de Adoración
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Reproductor web con avance automático entre canciones. Permite crear una lista con audios del dispositivo sin subirlos a internet.</p>
+							<div class="project-tags">
+								<span class="tag">HTML5</span>
+								<span class="tag">CSS</span>
+								<span class="tag">JavaScript</span>
+								<span class="tag">JSON</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card" href="proyecto-creditos.html" target="_blank" rel="noopener" aria-labelledby="titulo-creditos">
+						<img class="project-cover" src="img/proyectos/creditos/portada-960.webp" srcset="img/proyectos/creditos/portada-512.webp 512w, img/proyectos/creditos/portada-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), (max-width: 1050px) calc(50vw - 48px), 358px"
+							width="960" height="640" alt="Panel de cobros en escritorio y creación de un crédito en celular" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-creditos">Llave en Mano
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Desarrollé esta aplicación para que el equipo de V&amp;S Inversiones pueda consultar saldos y registrar cobros desde el celular o la computadora, incluso sin conexión.</p>
+							<div class="project-tags">
+								<span class="tag">Flutter</span>
+								<span class="tag">Dart</span>
+								<span class="tag">SQLite</span>
+								<span class="tag">Supabase</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card wide-project" href="proyecto-nilas.html" target="_blank" rel="noopener" aria-labelledby="titulo-nilas">
+						<img class="project-cover nilas-cover" src="img/proyectos/nilas/entrada-960.webp" srcset="img/proyectos/nilas/entrada-512.webp 512w, img/proyectos/nilas/entrada-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), min(40vw, 454px)"
+							width="960" height="540" alt="Vista 3D del salón de Antojitos Nila’s con un mural de Antigua Guatemala" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-nilas">Antojitos Nila’s
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Para la apertura de este restaurante guatemalteco en Indiana, desarrollé la línea gráfica de los rótulos y los menús impresos y digitales. También modelé el interior en 3D.</p>
+							<div class="project-tags">
+								<span class="tag">Línea gráfica</span>
+								<span class="tag">Rotulación</span>
+								<span class="tag">Blender</span>
+								<span class="tag">Menús</span>
+							</div>
+						</div>
+					</a>
+
+					<a class="project-card wide-project" href="proyecto-docencia.html" target="_blank" rel="noopener" aria-labelledby="titulo-docencia">
+						<img class="project-cover" src="img/proyectos/docencia/fotografia-960.webp" srcset="img/proyectos/docencia/fotografia-512.webp 512w, img/proyectos/docencia/fotografia-960.webp 960w"
+							sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 64px), min(40vw, 454px)"
+							width="960" height="640" alt="Simulador de exposición del laboratorio de fotografía del Colegio Monseñor Aníbal Casasola" loading="lazy" decoding="async" fetchpriority="low">
+						<div class="project-info">
+							<h3 id="titulo-docencia">Clases de Diseño Computarizado
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M5 19 19 5M6 5h13v13"/>
+								</svg>
+							</h3>
+							<p>Desde 2025 imparto Diseño Computarizado en el Colegio Monseñor Aníbal Casasola. Aquí reúno nueve materiales interactivos para las clases de 4.º y 5.º de Bachillerato del ciclo 2027.</p>
+							<div class="project-tags">
+								<span class="tag">Photoshop</span>
+								<span class="tag">Illustrator</span>
+								<span class="tag">After Effects</span>
+								<span class="tag">AutoCAD</span>
+								<span class="tag">Blender</span>
+								<span class="tag">Affinity</span>
+								<span class="tag">IA</span>
+							</div>
+						</div>
+					</a>
 				</div>
 			</div>
 		</section>
 		
-		<!-- Services Section -->
-		<section id="servicios" class="services-section">
+		<!-- Servicios -->
+		<section id="servicios" class="services-section" aria-labelledby="services-title">
 			<div class="container">
-				<h2 class="section-title">Servicios Especializados</h2>
-				<p class="section-subtitle">Soluciones profesionales adaptadas a tus necesidades</p>
-				
+				<h2 id="services-title" class="section-title">Servicios Especializados</h2>
 				<div class="services-grid">
-					<!-- Featured Service: Video Surveillance -->
 					<article class="service-card featured">
-						<div class="service-icon">
-							<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-								<circle cx="12" cy="13" r="4"/>
+						<header class="service-heading">
+							<svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m3 9 3-6 15 7-3 6zM19 14l2 1 1-2-2-1M10 12l-3 6H3m0-3v6"/>
 							</svg>
-						</div>
-						<h3>Seguridad y Videovigilancia</h3>
-						<span class="service-badge">Servicio Principal</span>
-						<p>Instalación y configuración de sistemas CCTV profesionales. Cámaras IP, DVR/NVR, acceso remoto, análisis de video y soluciones de almacenamiento. Protección 24/7 para tu negocio o hogar.</p>
+							<div>
+								<span class="service-badge">Servicio principal</span>
+								<h3>Seguridad y Videovigilancia</h3>
+							</div>
+						</header>
+						<p>Instalo y configuro sistemas de CCTV con análisis de video para proteger tu hogar o negocio las 24 horas.</p>
 						<ul class="service-features">
-							<li>Cámaras IP de alta resolución (2MP-8MP)</li>
-							<li>Sistemas DVR/NVR con almacenamiento en nube</li>
-							<li>Acceso remoto desde cualquier dispositivo</li>
-							<li>Detección de movimiento inteligente</li>
-							<li>Grabación continua y por eventos</li>
+							<li>Cámaras IP de 2 a 8 MP</li>
+							<li>Acceso remoto desde tus dispositivos</li>
+							<li>Grabación continua o por eventos</li>
+							<li>DVR/NVR y almacenamiento en la nube</li>
+							<li>Detección inteligente de movimiento</li>
 							<li>Mantenimiento y soporte técnico</li>
 						</ul>
-						<a href="planes.html" class="service-cta btn-primary" style="display:inline-block;">Ver Planes</a>
-						<a href="alianza.html" class="service-cta btn-accent" target="_blank" style="display:inline-block;">Ver Alianza Hikvision & Kemik</a>
-						<a href="#contacto" class="service-cta">Solicitar Cotización</a>
-					</article>
-					
-					<!-- Additional Services -->
-					<article class="service-card">
-						<div class="service-icon">
-							<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-								<line x1="8" y1="21" x2="16" y2="21"/>
-								<line x1="12" y1="17" x2="12" y2="21"/>
-							</svg>
+						<div class="service-actions">
+							<a href="alianza.html" class="service-link" target="_blank" rel="noopener">Alianza Hikvision &amp; Kemik <span aria-hidden="true">↗</span></a>
+							<a href="planes.html" class="service-cta btn-accent">Ver planes</a>
+							<a href="#contacto" class="service-cta">Solicitar cotización</a>
 						</div>
-						<h3>Desarrollo Web</h3>
-						<p>Sitios web modernos y responsivos con tecnologías de última generación. Desde landing pages hasta aplicaciones web complejas.</p>
+					</article>
+
+					<article class="service-card">
+						<header class="service-heading">
+							<svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+								<rect x="2" y="3" width="20" height="14" rx="2"/>
+								<path d="M8 21h8m-4-4v4m-2-9-2-2 2-2m4 0 2 2-2 2"/>
+							</svg>
+							<h3>Desarrollo Web</h3>
+						</header>
+						<p>Creo sitios, páginas de campaña y aplicaciones web a medida.</p>
 						<ul class="service-features">
-							<li>HTML5, CSS3, JavaScript</li>
-							<li>Diseño responsive y mobile-first</li>
-							<li>Optimización SEO</li>
+							<li>HTML5, CSS3 y JavaScript</li>
+							<li>Diseño adaptable a celulares</li>
+							<li>Posicionamiento web (SEO)</li>
 							<li>Integración con APIs</li>
 						</ul>
+						<a href="#proyectos" class="service-link">Ver proyectos <span aria-hidden="true">↑</span></a>
 					</article>
-					
+
 					<article class="service-card">
-						<div class="service-icon">
-							<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-								<polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-								<line x1="12" y1="22.08" x2="12" y2="12"/>
+						<header class="service-heading">
+							<svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m3 3 13 3 3 8-5 5-8-3zM3 3l6 6m4 11 7-7 2 2-7 7z"/>
+								<circle cx="10.5" cy="10.5" r="2"/>
 							</svg>
-						</div>
-						<h3>Diseño Gráfico</h3>
-						<p>Identidad corporativa, branding y diseños publicitarios que comunican efectivamente tu mensaje de marca.</p>
+							<h3>Diseño Gráfico</h3>
+						</header>
+						<p>Diseño la identidad de tu marca y sus piezas impresas y digitales.</p>
 						<ul class="service-features">
 							<li>Logotipos e identidad visual</li>
 							<li>Material publicitario</li>
-							<li>Diseño de interfaces UI/UX</li>
+							<li>Diseño de interfaces (UI/UX)</li>
 							<li>Edición y retoque fotográfico</li>
 						</ul>
-						<a href="diseno-grafico.html" class="service-cta btn-primary" style="color: var(--text-secondary);">Ver Proyectos</a>
+						<a href="diseno-grafico.html" class="service-link">Ver diseños <span aria-hidden="true">→</span></a>
 					</article>
-					
+
 					<article class="service-card">
-						<div class="service-icon">
-							<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<circle cx="12" cy="12" r="10"/>
-								<polyline points="12 6 12 12 16 14"/>
+						<header class="service-heading">
+							<svg class="service-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2zM8 8h8m-8 5h5"/>
 							</svg>
-						</div>
-						<h3>Consultoría IT</h3>
-						<p>Asesoría técnica en proyectos de tecnología, arquitectura de software y optimización de procesos digitales.</p>
+							<h3>Consultoría IT</h3>
+						</header>
+						<p>Te ayudo a planificar sistemas y mejorar tus procesos digitales.</p>
 						<ul class="service-features">
 							<li>Análisis de requerimientos</li>
 							<li>Arquitectura de sistemas</li>
 							<li>Auditoría de seguridad</li>
-							<li>Optimización de rendimiento</li>
+							<li>Optimización del rendimiento</li>
 						</ul>
+						<a href="#contacto" class="service-link">Solicitar asesoría <span aria-hidden="true">↓</span></a>
 					</article>
 				</div>
 			</div>
@@ -449,128 +537,10 @@
 					
 					<div class="about-image">
 						<div class="image-wrapper">
-							<img src="img/profile-about.jpg" alt="Foto profesional de Wilmer Pelicó" class="about-photo" loading="lazy" style="width:100%;border-radius:var(--radius-xl);object-fit:cover;box-shadow:0 4px 24px rgba(0,0,0,0.12);background:#eee;">
+							<img src="img/profile-about-512.webp" srcset="img/profile-about-512.webp 512w, img/profile-about.webp 1000w"
+								sizes="(max-width: 564px) calc(100vw - 64px), 500px" width="1000" height="999" decoding="async" fetchpriority="low" alt="Foto profesional de Wilmer Pelicó" class="about-photo" loading="lazy">
 						</div>
 					</div>
-				</div>
-			</div>
-		</section>
-		
-		<!-- Clients Section -->
-		<section id="clientes" class="clients-section">
-			<div class="container">
-				<h2 class="section-title">Clientes & Colaboraciones</h2>
-				<p class="section-subtitle">Empresas que han confiado en mi trabajo</p>
-				
-				<div class="clients-orbit-container">
-					<!-- Connection Lines from Center -->
-					<svg class="orbit-lines" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
-						<g class="connection-lines">
-							<!-- Cliente 1 - 0° -->
-							<line class="line-1" x1="350" y1="350" x2="350" y2="220" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 2 - 45° -->
-							<line class="line-2" x1="350" y1="350" x2="451" y2="259" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 3 - 90° -->
-							<line class="line-3" x1="350" y1="350" x2="451" y2="441" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 4 - 135° -->
-							<line class="line-4" x1="350" y1="350" x2="350" y2="480" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 5 - 180° -->
-							<line class="line-5" x1="350" y1="350" x2="249" y2="441" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 6 - 225° -->
-							<line class="line-6" x1="350" y1="350" x2="249" y2="259" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 7 - 270° -->
-							<line class="line-7" x1="350" y1="350" x2="152" y2="350" stroke="#005bbd" stroke-width="2" opacity="0"/>
-							<!-- Cliente 8 - 315° -->
-							<line class="line-8" x1="350" y1="350" x2="210" y2="210" stroke="#005bbd" stroke-width="2" opacity="0"/>
-						</g>
-					</svg>
-					
-					<!-- Central Logo -->
-					<div class="central-logo">
-						<div class="logo-circle">
-							<img src="img/milogo/isotipo-white.png" alt="Wilmer Pelicó Logo" class="logo-content-img">
-						</div>
-						<div class="pulse-ring"></div>
-						<div class="pulse-ring pulse-ring-delay"></div>
-					</div>
-					
-					<!-- Client Nodes -->
-					<div class="client-node node-1" data-position="1" title="Paz y Desarrollo - Camotán, Chiquimula">
-						<a href="https://www.pazydesarrollo.org/tag/guatemala/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 1">
-							<div class="client-logo">
-								<img src="img/clients/pyd.jpg" alt="Cliente 1" loading="lazy">
-								<div class="client-name">Empresa 1</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-2" data-position="2" title="Antojitos Nila's - Indiana EEUU">
-						<a href="https://www.facebook.com/people/Antojitos-Nila/100090865495472/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 2">
-							<div class="client-logo">
-								<img src="img/clients/nilas.png" alt="Cliente 2" loading="lazy">
-								<div class="client-name">Empresa 2</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-3" data-position="3" title="Pollo Express - Chiquimula">
-						<a href="https://maps.app.goo.gl/yPdkCx9bRygLJVsZ8" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 3">
-							<div class="client-logo">
-								<img src="img/clients/pexpress.png" alt="Cliente 3" loading="lazy">
-								<div class="client-name">Empresa 3</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-4" data-position="4" title="NOOVI - Ciudad de Guatemala">
-						<a href="https://www.facebook.com/p/NOOVI-61552535830528/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 4">
-							<div class="client-logo">
-								<img src="img/clients/noovi.jpg" alt="Cliente 4" loading="lazy">
-								<div class="client-name">Empresa 4</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-5" data-position="5" title="Publiprim - Gualán, Zacapa">
-						<a href="https://www.facebook.com/p/Publiprim-Gualán-Nuevo-100088903536681/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 5">
-							<div class="client-logo">
-								<img src="img/clients/publiprim.png" alt="Cliente 5" loading="lazy">
-								<div class="client-name">Empresa 5</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-6" data-position="6" title="Eventos Elegant - Gualán, Zacapa">
-						<a href="https://www.facebook.com/p/Detalles-y-Eventos-Elegant-100063588281149/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 6">
-							<div class="client-logo">
-								<img src="img/clients/eelegant.png" alt="Cliente 6" loading="lazy">
-								<div class="client-name">Empresa 6</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-7" data-position="7" title="Colegio Monseñor - Gualán">
-						<a href="https://www.facebook.com/MonsenorAnibalGualan/?locale=es_LA" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 7">
-							<div class="client-logo">
-								<img src="img/clients/logo_colegio.png" alt="Cliente 7" loading="lazy">
-								<div class="client-name">Empresa 7</div>
-							</div>
-						</a>
-					</div>
-					
-					<div class="client-node node-8" data-position="8" title="A tu medida">
-						<a href="https://www.facebook.com/p/A-tu-medida-100088413471649/" target="_blank" rel="noopener" class="client-link" aria-label="Cliente 8">
-							<div class="client-logo">
-								<img src="img/clients/logo_zapateria.png" alt="Cliente 8" loading="lazy">
-								<div class="client-name">Empresa 8</div>
-							</div>
-						</a>
-					</div>
-				</div>
-				
-				<div class="clients-description">
-					<p>He tenido el privilegio de trabajar con diversas empresas, desde startups hasta corporaciones establecidas, 
-					ayudándolas a alcanzar sus objetivos digitales y crear experiencias excepcionales para sus usuarios.</p>
 				</div>
 			</div>
 		</section>
@@ -642,18 +612,17 @@
 		<div class="container">
 			<div class="footer-content">
 				<div class="footer-brand">
-					<img src="img/milogo/horizontal-white.png" alt="Wilmer Pelicó" class="footer-logo">
+					<img src="img/milogo/horizontal-oro.svg" width="151" height="22" loading="lazy" decoding="async" alt="Wilmer Pelicó" class="footer-logo">
 					<p>Creando experiencias digitales excepcionales</p>
 				</div>
 				
 				<div class="footer-links">
 					<h4>Enlaces</h4>
 					<ul>
-						<li><a href="#inicio">Inicio</a></li>
+						<li><a href="#clientes">Clientes</a></li>
 						<li><a href="#habilidades-section">Habilidades</a></li>
 						<li><a href="#proyectos">Proyectos</a></li>
 						<li><a href="#acerca">Acerca de</a></li>
-						<li><a href="#clientes">Clientes</a></li>
 					</ul>
 				</div>
 				
@@ -685,23 +654,5 @@
 		</div>
 	</footer>
 	
-	<!-- Scripts -->
-	<script src="lib/typed/typed.js"></script>
-	<script src="js/habilidades-modern.js?v=6"></script>
-	<script>
-		// Initialize Typed.js
-		document.addEventListener('DOMContentLoaded', () => {
-			const typed = new Typed("#typed", {
-				stringsElement: '#typed-strings',
-				typeSpeed: 50,
-				backSpeed: 30,
-				backDelay: 2000,
-				startDelay: 500,
-				loop: true,
-				showCursor: true,
-				cursorChar: '|',
-			});
-		});
-	</script>
 </body>
 </html>

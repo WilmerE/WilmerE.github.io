@@ -1,0 +1,371 @@
+html {
+	scroll-padding-top: 80px;
+}
+
+/* Evita que el body se convierta en otro contenedor de desplazamiento. */
+body {
+	overflow-x: clip;
+}
+
+.project-nav {
+	position: sticky;
+	box-shadow: 0 1px var(--border-color);
+}
+
+.project-nav .container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 70px;
+}
+
+.project-nav .logo-nav {
+	margin: 0;
+}
+
+.back-link {
+	min-height: 44px;
+}
+
+.back-link,
+.website-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 600;
+}
+
+.back-link:hover,
+.project-notes a,
+.project-overview a:not(.website-link) {
+	color: var(--bronze);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.project-detail {
+	background: var(--ivory);
+	padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.project-header {
+	text-align: center;
+	margin-bottom: 2rem;
+}
+
+.project-header h1 {
+	font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.project-subtitle {
+	max-width: 64ch;
+	margin: 0.75rem auto 0;
+	color: var(--text-secondary);
+	font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.website-link {
+	background: var(--primary-color);
+	color: var(--ivory);
+	margin-top: 1.25rem;
+	padding: 0.65rem 1.25rem;
+	border-radius: 2rem;
+}
+
+.website-link svg {
+	color: var(--accent-color);
+}
+
+.website-link:hover {
+	background: var(--primary-light);
+}
+
+.project-gallery,
+.phone-screens figure {
+	background: var(--bg-primary);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: var(--shadow-md);
+	border: 1px solid var(--border-color);
+}
+
+.gallery-options {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	padding: 1rem;
+	background: var(--primary-color);
+	--focus-color: var(--accent-color);
+}
+
+.gallery-options button {
+	padding: 0.6rem 1rem;
+	min-height: 44px;
+	font-size: 0.94rem;
+	font-weight: 600;
+	color: var(--ivory);
+	border-radius: var(--radius-md);
+}
+
+.gallery-options button:hover {
+	background: var(--primary-light);
+}
+
+.gallery-options button[aria-pressed="true"] {
+	background: var(--accent-color);
+	color: var(--primary-color);
+}
+
+.gallery-track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+
+.gallery-options + .gallery-track {
+	scrollbar-width: none;
+}
+
+.gallery-track figure {
+	position: relative;
+	flex: 0 0 100%;
+	min-width: 0;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+}
+
+.gallery-image {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	place-items: center;
+	flex: 1;
+}
+
+.gallery-track a {
+	color: var(--bronze);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.gallery-track a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	cursor: zoom-in;
+}
+
+.gallery-track img {
+	width: 100%;
+	max-height: min(76svh, 62vw);
+	object-fit: contain;
+}
+
+.gallery-track figcaption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	border-top: 1px solid var(--border-color);
+	padding: 1rem 1.5rem;
+	color: var(--text-secondary);
+}
+
+.project-notes {
+	margin: 1rem auto 0;
+	text-align: center;
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+}
+
+.project-overview {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2rem 3rem;
+	margin: clamp(2rem, 5vw, 4rem) auto;
+}
+
+.project-overview h2 {
+	font-size: clamp(1.5rem, 3vw, 1.8rem);
+	margin-bottom: 0.75rem;
+}
+
+.project-overview p {
+	color: var(--text-secondary);
+}
+
+.project-overview p + p,
+.project-overview ul,
+.project-overview ul + p {
+	margin-top: 0.75rem;
+}
+
+.project-overview ul {
+	padding-left: 1.25rem;
+	list-style: disc;
+	color: var(--text-secondary);
+}
+
+.project-overview li::marker {
+	color: var(--bronze);
+}
+
+.project-features,
+.project-conclusion {
+	grid-column: 1 / -1;
+}
+
+.project-features > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.project-features article {
+	flex: 1 1 12rem;
+	padding: 1.25rem;
+	background: var(--bg-primary);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-lg);
+	font-size: 0.9375rem;
+}
+
+.project-features h3 {
+	font-size: 1.05rem;
+	margin-bottom: 0.5rem;
+}
+
+.project-conclusion {
+	max-width: 72ch;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.project-conclusion ul {
+	width: fit-content;
+	margin-inline: auto;
+	text-align: left;
+}
+
+.project-screens {
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(2rem, 5vw, 4rem);
+	margin-top: 0;
+}
+
+.project-screens .gallery-track {
+	margin-top: 1.25rem;
+}
+
+.project-screens img {
+	max-height: none;
+}
+
+.phone-screens {
+	gap: 1.25rem;
+	padding-block: 0.25rem 1rem;
+}
+
+.phone-screens figure {
+	flex: 1 0 0;
+}
+
+.phone-screens figcaption {
+	padding: 0.875rem;
+	font-size: 0.9375rem;
+}
+
+.swipe-hint {
+	display: none;
+}
+
+.project-stack {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border-color);
+}
+
+.project-stack h2 {
+	font-size: 1.3rem;
+	margin-right: 0.75rem;
+}
+
+.footer {
+	padding: 1.25rem 0;
+}
+
+.footer-bottom {
+	padding: 0;
+	border: 0;
+	font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+	.phone-screens figure {
+		flex: 0 0 min(86%, 340px);
+	}
+
+	.swipe-hint {
+		display: block;
+		font-size: 0.875rem;
+		margin-top: 0.75rem;
+	}
+
+	.project-overview {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.project-nav .logo-nav {
+		width: 125px;
+	}
+
+	.back-link {
+		font-size: 0.875rem;
+	}
+
+	.gallery-options {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 0.625rem;
+		gap: 0.25rem;
+	}
+
+	.gallery-options button {
+		font-size: 0.85rem;
+		padding: 0.5rem;
+	}
+
+	.gallery-options:has(:nth-child(3):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.gallery-options:has(:nth-child(8):last-child) {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.gallery-options:has(:nth-child(8):last-child) button {
+		padding-inline: 0.125rem;
+		font-size: clamp(0.8125rem, 3.6vw, 0.85rem);
+	}
+
+	.gallery-track figcaption {
+		flex-direction: column;
+		padding: 0.875rem;
+		text-align: center;
+		font-size: 0.9375rem;
+	}
+
+	.project-stack h2 {
+		width: 100%;
+	}
+}
+
+@media (min-width: 390px) and (max-width: 768px) {
+	.gallery-options:has(:nth-child(6):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}

@@ -6,8 +6,8 @@
 	<meta name="description" content="Sistema de Seguridad Integrado para A tu Medida - Videovigilancia, detección de intrusos y respaldo eléctrico">
 	<meta name="keywords" content="sistema de seguridad, videovigilancia, CCTV, detección de intrusos, Hikvision, alarma, cámaras IP, respaldo eléctrico">
 	<meta name="author" content="Wilmer Pelicó">
-	<meta name="theme-color" content="#003770">
-	
+	<meta name="theme-color" content="#0F1739">
+
 	<!-- Open Graph Meta Tags -->
 	<meta property="og:title" content="Sistema de Seguridad Integrado - A tu Medida">
 	<meta property="og:description" content="Solución completa de videovigilancia, detección de intrusos y respaldo eléctrico para protección total las 24 horas">
@@ -16,485 +16,147 @@
 	<meta property="og:image" content="https://wilmere.github.io/img/proyectos/02/miniatura.jpg">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	
+
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Sistema de Seguridad Integrado - A tu Medida">
 	<meta name="twitter:description" content="Solución completa de videovigilancia, detección de intrusos y respaldo eléctrico para protección total">
 	<meta name="twitter:image" content="https://wilmere.github.io/img/proyectos/02/miniatura.jpg">
-	
+
 	<title>Sistema de Seguridad Integrado - Wilmer Pelicó</title>
-	<link rel="stylesheet" type="text/css" href="css/estilos.css">
-	<link rel="icon" href="img/favicon.ico" type="image/png">
-	<style>
-		.project-detail {
-			padding: var(--spacing-xl) 0;
-			background: var(--bg-secondary);
-		}
-		
-		.project-header {
-			text-align: center;
-			margin-bottom: var(--spacing-xl);
-		}
-		
-		.project-header h1 {
-			font-size: 2.5rem;
-			color: var(--text-primary);
-			margin-bottom: var(--spacing-sm);
-		}
-		
-		.project-subtitle {
-			font-size: 1.25rem;
-			color: var(--text-secondary);
-			max-width: 800px;
-			margin: 0 auto;
-		}
-		
-		.project-carousel {
-			max-width: 1200px;
-			margin: 0 auto var(--spacing-xl);
-			background: white;
-			border-radius: var(--radius-xl);
-			overflow: hidden;
-			box-shadow: var(--shadow-lg);
-			position: relative;
-		}
-		
-		.carousel-container {
-			position: relative;
-			width: 100%;
-			overflow: hidden;
-		}
-		
-		.carousel-slides {
-			display: flex;
-			transition: transform 0.5s ease-in-out;
-		}
-		
-		.carousel-slide {
-			min-width: 100%;
-			position: relative;
-		}
-		
-		.carousel-slide img {
-			width: 100%;
-			height: auto;
-			display: block;
-		}
-		
-		.carousel-placeholder {
-			width: 100%;
-			height: 500px;
-			background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--text-secondary);
-			font-size: 1.5rem;
-			text-align: center;
-			padding: var(--spacing-lg);
-		}
-		
-		.carousel-button {
-			position: absolute;
-			top: 50%;
-			transform: translateY(-50%);
-			background: rgba(0, 55, 112, 0.8);
-			color: white;
-			border: none;
-			width: 50px;
-			height: 50px;
-			border-radius: 50%;
-			cursor: pointer;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			transition: all 0.3s ease;
-			z-index: 10;
-		}
-		
-		.carousel-button:hover {
-			background: var(--primary-color);
-			transform: translateY(-50%) scale(1.1);
-		}
-		
-		.carousel-button.prev {
-			left: 20px;
-		}
-		
-		.carousel-button.next {
-			right: 20px;
-		}
-		
-		.carousel-indicators {
-			display: flex;
-			justify-content: center;
-			gap: 10px;
-			padding: 20px;
-			background: white;
-		}
-		
-		.indicator {
-			width: 12px;
-			height: 12px;
-			border-radius: 50%;
-			background: var(--border-color);
-			cursor: pointer;
-			transition: all 0.3s ease;
-		}
-		
-		.indicator.active {
-			background: var(--primary-color);
-			transform: scale(1.3);
-		}
-		
-		.project-content {
-			max-width: 1200px;
-			margin: 0 auto;
-			background: white;
-			padding: var(--spacing-xl);
-			border-radius: var(--radius-xl);
-			box-shadow: var(--shadow-md);
-		}
-		
-		.project-section {
-			margin-bottom: var(--spacing-lg);
-		}
-		
-		.project-section h2 {
-			font-size: 1.75rem;
-			color: var(--text-primary);
-			margin-bottom: var(--spacing-md);
-			display: flex;
-			align-items: center;
-			gap: 10px;
-		}
-		
-		.project-section h3 {
-			font-size: 1.5rem;
-			color: var(--primary-color);
-			margin: var(--spacing-md) 0 var(--spacing-sm);
-		}
-		
-		.project-section p {
-			font-size: 1.125rem;
-			line-height: 1.8;
-			color: var(--text-secondary);
-			margin-bottom: var(--spacing-md);
-		}
-		
-		.project-section ul {
-			list-style: none;
-			padding-left: 0;
-		}
-		
-		.project-section ul li {
-			padding: 0.5rem 0;
-			padding-left: 1.5rem;
-			position: relative;
-			color: var(--text-secondary);
-			line-height: 1.6;
-		}
-		
-		.project-section ul li::before {
-			content: '✓';
-			position: absolute;
-			left: 0;
-			color: var(--primary-color);
-			font-weight: bold;
-			font-size: 1.2rem;
-		}
-		
-		.tech-stack {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.75rem;
-			margin-top: var(--spacing-md);
-		}
-		
-		.tech-badge {
-			padding: 0.5rem 1rem;
-			background: var(--gradient-primary);
-			color: white;
-			border-radius: var(--radius-md);
-			font-weight: 500;
-			font-size: 0.9rem;
-		}
-		
-		.features-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-			gap: var(--spacing-md);
-			margin-top: var(--spacing-md);
-		}
-		
-		.feature-card {
-			background: var(--bg-secondary);
-			padding: var(--spacing-md);
-			border-radius: var(--radius-lg);
-			border-left: 4px solid var(--primary-color);
-		}
-		
-		.feature-card h4 {
-			color: var(--text-primary);
-			margin-bottom: var(--spacing-sm);
-			font-size: 1.125rem;
-		}
-		
-		.highlight-box {
-			background: linear-gradient(135deg, #003770 0%, #005bbd 100%);
-			color: white;
-			padding: var(--spacing-lg);
-			border-radius: var(--radius-lg);
-			margin: var(--spacing-lg) 0;
-		}
-		
-		.highlight-box h3 {
-			color: white;
-			margin-top: 0;
-		}
-		
-		.highlight-box ul li {
-			color: white;
-		}
-		
-		.highlight-box ul li::before {
-			color: var(--accent-color);
-		}
-		
-		.back-button {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.5rem;
-			padding: 1rem 2rem;
-			background: var(--gradient-primary);
-			color: white;
-			text-decoration: none;
-			border-radius: var(--radius-md);
-			font-weight: 600;
-			transition: all 0.3s ease;
-			margin-top: var(--spacing-lg);
-		}
-		
-		.back-button:hover {
-			transform: translateX(-5px);
-			box-shadow: var(--shadow-md);
-		}
-		
-		@media (max-width: 768px) {
-			.project-header h1 {
-				font-size: 1.75rem;
-			}
-			
-			.carousel-placeholder {
-				height: 300px;
-				font-size: 1rem;
-			}
-			
-			.carousel-button {
-				width: 40px;
-				height: 40px;
-			}
-			
-			.carousel-button.prev {
-				left: 10px;
-			}
-			
-			.carousel-button.next {
-				right: 10px;
-			}
-			
-			.project-content {
-				padding: var(--spacing-md);
-			}
-			
-			.features-grid {
-				grid-template-columns: 1fr;
-			}
-		}
-		
-		/* Logo en navbar del proyecto */
-		.navbar .logo-img {
-			height: 40px;
-			width: auto;
-		}
-	</style>
+	<link rel="icon" href="img/favicon.ico">
+	<link rel="stylesheet" href="css/estilos.css?v=13">
+	<link rel="stylesheet" href="css/proyecto-web.css?v=2">
+	<script src="js/galeria-proyecto.js" defer></script>
 </head>
 <body>
-	<nav class="navbar">
-		<div class="container nav-container">
-			<a href="index.html" class="logo">
-				<img src="img/milogo/horizontal.png" alt="Wilmer Pelicó" class="logo-img">
+	<nav class="navbar project-nav" aria-label="Navegación del proyecto">
+		<div class="container">
+			<a class="back-link" href="index.html#proyectos">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20 12H4m7-7-7 7 7 7"/>
+				</svg>
+				Volver a proyectos
+			</a>
+			<a href="index.html" aria-label="Inicio de Wilmer Pelicó">
+				<img class="logo-nav" src="img/milogo/horizontal.webp" width="540" height="169" alt="Wilmer Pelicó">
 			</a>
 		</div>
 	</nav>
-	
+
 	<main class="project-detail">
 		<div class="container">
-			<a href="index.html#proyectos" class="back-button" style="margin-bottom: var(--spacing-lg);">
-				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-					<polyline points="15 18 9 12 15 6"/>
-				</svg>
-				Volver a Proyectos
-			</a>
-			
-			<div class="project-header">
-				<h1>Sistema de Seguridad Integrado para "A tu Medida"</h1>
-				<p class="project-subtitle">Solución Profesional para Protección Total</p>
-			</div>
-			
-			<!-- Carousel -->
-			<div class="project-carousel">
-				<div class="carousel-container">
-					<div class="carousel-slides" id="carouselSlides">
-						<div class="carousel-slide">
-							<img src="img/proyectos/02/miniatura.png" alt="Sistema de Seguridad">
+			<header class="project-header">
+				<h1>Sistema de Seguridad Integrado</h1>
+				<p class="project-subtitle">Videovigilancia, alarma y respaldo eléctrico para la tienda A tu Medida.</p>
+			</header>
+
+			<section class="project-gallery" aria-label="Imágenes del proyecto">
+				<div class="gallery-track">
+					<figure data-view="Esquema">
+						<div class="gallery-image">
+							<img src="img/proyectos/02/topologia.webp" width="1280" height="831" alt="Distribución de las cámaras y conexiones de la red." fetchpriority="high" decoding="async">
 						</div>
-						<div class="carousel-slide">
-							<img src="img/proyectos/02/topologia.jpg" alt="Cámaras de Vigilancia">
+						<figcaption>
+							Distribución de las cámaras y conexiones de la red.
+							<a href="img/proyectos/02/topologia.jpg" target="_blank" rel="noopener" aria-label="Ampliar el esquema de conexiones" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
+					<figure data-view="Sistema">
+						<div class="gallery-image">
+							<img src="img/proyectos/02/miniatura.webp" width="960" height="640" alt="Equipos de videovigilancia, alarma y respaldo eléctrico." loading="lazy" decoding="async">
 						</div>
-                        <div class="carousel-slide">
-							<img src="img/proyectos/02/app.jpeg" alt="Cámaras de Vigilancia" style="height:500px;object-fit:cover;display:block;">
+						<figcaption>
+							Equipos de videovigilancia, alarma y respaldo eléctrico.
+							<a href="img/proyectos/02/miniatura.png" target="_blank" rel="noopener" aria-label="Ampliar la imagen del sistema" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
+					<figure data-view="Aplicación">
+						<div class="gallery-image">
+							<img src="img/proyectos/02/app.jpeg" width="1080" height="1471" alt="Monitoreo de las cámaras desde el celular." loading="lazy" decoding="async">
 						</div>
-					</div>
-					<button class="carousel-button prev" onclick="moveSlide(-1)">
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<polyline points="15 18 9 12 15 6"/>
-						</svg>
-					</button>
-					<button class="carousel-button next" onclick="moveSlide(1)">
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-							<polyline points="9 18 15 12 9 6"/>
-						</svg>
-					</button>
+						<figcaption>
+							Monitoreo de las cámaras desde el celular.
+							<a href="img/proyectos/02/app.jpeg" target="_blank" rel="noopener" aria-label="Ampliar la vista de la aplicación" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
 				</div>
-				<div class="carousel-indicators" id="carouselIndicators"></div>
-			</div>
-			
-			<!-- Contenido del Proyecto -->
-			<div class="project-content">
-				<div class="project-section">
+			</section>
+
+			<div class="project-overview">
+				<section>
 					<h2>Descripción General</h2>
-					<p>
-						En la tienda <strong>A tu Medida</strong> desarrollé e instalé una solución de seguridad completa que combina videovigilancia inteligente, 
-						detección de intrusos y respaldo eléctrico, diseñada para proteger cada rincón del negocio las 24 horas del día.
-					</p>
-					<p>
-						Este proyecto demuestra cómo una instalación profesional y bien estructurada puede elevar el nivel de seguridad de cualquier comercio, 
-						evitar pérdidas y brindar tranquilidad al propietario.
-					</p>
-				</div>
-				
-				<div class="project-section">
-					<h2>Tecnologías Implementadas</h2>
-					<div class="tech-stack">
-						<span class="tech-badge">Hikvision</span>
-						<span class="tech-badge">Cámaras IP</span>
-						<span class="tech-badge">DVR/NVR</span>
-						<span class="tech-badge">Sistema de Alarma</span>
-						<span class="tech-badge">PoE Switch</span>
-						<span class="tech-badge">UPS 3000VA</span>
-						<span class="tech-badge">Sensores de Movimiento</span>
-					</div>
-				</div>
-				
-				<div class="project-section">
+					<p>En la tienda <strong>A tu Medida</strong> desarrollé e instalé una solución de seguridad completa que combina videovigilancia inteligente, detección de intrusos y respaldo eléctrico, diseñada para proteger cada rincón del negocio las 24 horas del día.</p>
+					<p>Este proyecto demuestra cómo una instalación profesional y bien estructurada puede elevar el nivel de seguridad de cualquier comercio, evitar pérdidas y brindar tranquilidad al propietario.</p>
+				</section>
+				<section>
 					<h2>Protección Total en Todo Momento</h2>
-					<p>
-						Instalamos un sistema de cámaras estratégicamente distribuidas que permite vigilar entradas, pasillos, caja y áreas de almacenamiento.
-					</p>
-					<p>
-						Las cámaras IP y analógicas ofrecen imágenes nítidas y confiables, mientras que el grabador central garantiza que 
-						todo quede registrado sin interrupciones.
-					</p>
-				</div>
-				
-				<div class="project-section">
+					<p>Instalamos un sistema de cámaras estratégicamente distribuidas que permite vigilar entradas, pasillos, caja y áreas de almacenamiento.</p>
+					<p>Las cámaras IP y analógicas ofrecen imágenes nítidas y confiables, mientras que el grabador central garantiza que todo quede registrado sin interrupciones.</p>
+				</section>
+				<section>
 					<h2>Alarma Profesional con Respuesta Inmediata</h2>
-					<p>
-						El sistema de intrusión integra sensores de movimiento, magnéticos para persianas y una sirena de alta potencia.
-					</p>
-					<p>
-						Esto permite detectar cualquier intento de acceso no autorizado y activar alertas inmediatas, 
-						reduciendo al mínimo los riesgos de robo.
-					</p>
-				</div>
-				
-				<div class="project-section">
+					<p>El sistema de intrusión integra sensores de movimiento, magnéticos para persianas y una sirena de alta potencia.</p>
+					<p>Esto permite detectar cualquier intento de acceso no autorizado y activar alertas inmediatas, reduciendo al mínimo los riesgos de robo.</p>
+				</section>
+				<section>
 					<h2>Conectividad y Respaldo Eléctrico Garantizados</h2>
-					<p>
-						El diseño incluye un UPS de 3000 VA, que mantiene la operación del sistema aun durante cortes de energía.
-					</p>
-					<p>
-						Todo el cableado, switch PoE, router y grabador se alojan en un gabinete seguro que protege los equipos 
-						y mantiene la instalación ordenada y profesional.
-					</p>
-				</div>
-				
-				<div class="project-section">
+					<p>El diseño incluye un UPS de 3000 VA, que mantiene la operación del sistema aun durante cortes de energía.</p>
+					<p>Todo el cableado, switch PoE, router y grabador se alojan en un gabinete seguro que protege los equipos y mantiene la instalación ordenada y profesional.</p>
+				</section>
+				<section>
 					<h2>Monitoreo desde Cualquier Lugar</h2>
-					<p>
-						El cliente puede ver sus cámaras en tiempo real desde su celular, recibir notificaciones de alarma y revisar grabaciones cuando lo necesite.
-					</p>
-					<p>
-						Esto transforma cualquier tienda en un espacio mucho más seguro, incluso cuando el propietario no está presente.
-					</p>
-				</div>
-				
-				<div class="project-section">
+					<p>El cliente puede ver sus cámaras en tiempo real desde su celular, recibir notificaciones de alarma y revisar grabaciones cuando lo necesite.</p>
+					<p>Esto transforma cualquier tienda en un espacio mucho más seguro, incluso cuando el propietario no está presente.</p>
+				</section>
+				<section>
+					<h2>Un Proyecto Pensado para Crecer</h2>
+					<p>La arquitectura instalada permite agregar más cámaras, sensores o dispositivos sin necesidad de cambiar el sistema principal.</p>
+					<p>Es una inversión inteligente que sigue protegiendo conforme crece el negocio.</p>
+				</section>
+				<section class="project-features">
 					<h2>Componentes del Sistema</h2>
-					<div class="features-grid">
-						<div class="feature-card">
-							<h4>Videovigilancia</h4>
+					<div>
+						<article>
+							<h3>Videovigilancia</h3>
 							<ul>
 								<li>Cámaras IP y analógicas</li>
 								<li>Grabador DVR/NVR</li>
 								<li>Cobertura estratégica total</li>
 								<li>Grabación continua 24/7</li>
 							</ul>
-						</div>
-						<div class="feature-card">
-							<h4>Sistema de Alarma</h4>
+						</article>
+						<article>
+							<h3>Sistema de Alarma</h3>
 							<ul>
 								<li>Sensores de movimiento</li>
 								<li>Contactos magnéticos</li>
 								<li>Sirena de alta potencia</li>
 								<li>Alertas instantáneas</li>
 							</ul>
-						</div>
-						<div class="feature-card">
-							<h4>Infraestructura</h4>
+						</article>
+						<article>
+							<h3>Infraestructura</h3>
 							<ul>
 								<li>UPS 3000 VA</li>
 								<li>Switch PoE</li>
 								<li>Router dedicado</li>
 								<li>Gabinete de seguridad</li>
 							</ul>
-						</div>
-						<div class="feature-card">
-							<h4>Acceso Remoto</h4>
+						</article>
+						<article>
+							<h3>Acceso Remoto</h3>
 							<ul>
 								<li>Monitoreo desde celular</li>
 								<li>Notificaciones en tiempo real</li>
 								<li>Reproducción de grabaciones</li>
 								<li>Control de alarma remoto</li>
 							</ul>
-						</div>
+						</article>
 					</div>
-				</div>
-				
-				<div class="project-section">
-					<h2>Un Proyecto Pensado para Crecer</h2>
-					<p>
-						La arquitectura instalada permite agregar más cámaras, sensores o dispositivos sin necesidad de cambiar el sistema principal.
-					</p>
-					<p>
-						Es una inversión inteligente que sigue protegiendo conforme crece el negocio.
-					</p>
-				</div>
-				
-				<div class="highlight-box">
-					<h3>¿Por qué elegirme para tu proyecto?</h3>
+				</section>
+				<section class="project-conclusion">
+					<h2>¿Por qué elegirme para tu proyecto?</h2>
 					<ul>
 						<li>Diseño profesional y personalizado</li>
 						<li>Selección de equipos Hikvision de alta calidad</li>
@@ -502,80 +164,30 @@
 						<li>Integración de videovigilancia, alarma y respaldo eléctrico</li>
 						<li>Soporte y acompañamiento técnico directo</li>
 					</ul>
-					<p style="margin-top: var(--spacing-md); margin-bottom: 0;">
-						Si buscas implementar un sistema de seguridad que realmente funcione, como este proyecto de <strong>A tu Medida</strong>, 
-						puedo diseñar una solución personalizada para tu negocio.
-					</p>
-                    <a href="alianza.html" class="service-cta btn-accent" target="_blank" style="margin-top:1rem;display:inline-block;">Ver Alianza Hikvision & Kemik</a>
-				</div>
-				
-				<a href="index.html#proyectos" class="back-button">
-					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<polyline points="15 18 9 12 15 6"/>
-					</svg>
-					Volver a Proyectos
-				</a>
+					<p>Si buscas implementar un sistema de seguridad que realmente funcione, como este proyecto de <strong>A tu Medida</strong>, puedo diseñar una solución personalizada para tu negocio.</p>
+					<a class="website-link" href="alianza.html" target="_blank" rel="noopener">Ver alianza Hikvision &amp; Kemik <span aria-hidden="true">↗</span></a>
+				</section>
 			</div>
+
+			<section class="project-stack">
+				<h2>Tecnologías</h2>
+				<span class="tag">Hikvision</span>
+				<span class="tag">Cámaras IP</span>
+				<span class="tag">DVR/NVR</span>
+				<span class="tag">Sistema de Alarma</span>
+				<span class="tag">PoE Switch</span>
+				<span class="tag">UPS 3000VA</span>
+				<span class="tag">Sensores de Movimiento</span>
+			</section>
 		</div>
 	</main>
-	
+
 	<footer class="footer">
 		<div class="container">
 			<div class="footer-bottom">
-				<p>&copy; 2025 Wilmer Pelicó. Todos los derechos reservados.</p>
+				<p>&copy; 2026 Wilmer Pelicó. Todos los derechos reservados.</p>
 			</div>
 		</div>
 	</footer>
-	
-	<script>
-		// Carousel functionality
-		let currentSlide = 0;
-		const slides = document.querySelectorAll('.carousel-slide');
-		const totalSlides = slides.length;
-		
-		// Create indicators
-		const indicatorsContainer = document.getElementById('carouselIndicators');
-		for (let i = 0; i < totalSlides; i++) {
-			const indicator = document.createElement('div');
-			indicator.className = 'indicator' + (i === 0 ? ' active' : '');
-			indicator.onclick = () => goToSlide(i);
-			indicatorsContainer.appendChild(indicator);
-		}
-		
-		function updateCarousel() {
-			const slidesContainer = document.getElementById('carouselSlides');
-			slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
-			
-			// Update indicators
-			document.querySelectorAll('.indicator').forEach((indicator, index) => {
-				indicator.classList.toggle('active', index === currentSlide);
-			});
-		}
-		
-		function moveSlide(direction) {
-			currentSlide += direction;
-			if (currentSlide < 0) currentSlide = totalSlides - 1;
-			if (currentSlide >= totalSlides) currentSlide = 0;
-			updateCarousel();
-		}
-		
-		function goToSlide(index) {
-			currentSlide = index;
-			updateCarousel();
-		}
-		
-		// Auto-play carousel (only if more than 1 slide)
-		if (totalSlides > 1) {
-			setInterval(() => {
-				moveSlide(1);
-			}, 5000);
-		}
-		
-		// Keyboard navigation
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'ArrowLeft') moveSlide(-1);
-			if (e.key === 'ArrowRight') moveSlide(1);
-		});
-	</script>
 </body>
 </html>

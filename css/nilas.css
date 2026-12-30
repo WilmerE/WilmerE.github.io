@@ -1,0 +1,254 @@
+.project-detail {
+	padding-top: clamp(1.25rem, 3svh, 3rem);
+}
+
+.project-header {
+	margin-bottom: 1.25rem;
+}
+
+.project-location {
+	margin-bottom: 0.5rem;
+	color: var(--bronze);
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.nilas-intro {
+	display: grid;
+	grid-template-columns: 1fr minmax(0, 1.75fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.gallery-options {
+	padding-block: 0.5rem;
+}
+
+.gallery-track img {
+	aspect-ratio: 16 / 9;
+}
+
+.gallery-track figcaption {
+	padding-block: 0.625rem;
+}
+
+.nilas-brand {
+	text-align: center;
+}
+
+.nilas-brand img {
+	width: clamp(150px, 16vw, 216px);
+	margin: 0 auto 1.25rem;
+}
+
+.nilas-brand h2,
+.nilas-section h2 {
+	font-size: clamp(1.5rem, 3vw, 1.8rem);
+	margin-bottom: 0.625rem;
+}
+
+.nilas-brand p,
+.nilas-section p {
+	max-width: 78ch;
+	color: var(--text-secondary);
+}
+
+.nilas-section {
+	margin-top: clamp(2rem, 4vw, 3rem);
+	padding-top: clamp(1.5rem, 3vw, 2rem);
+	border-top: 1px solid var(--border-color);
+}
+
+.process-grid,
+.menu-grid,
+.video-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+	margin-top: 1.25rem;
+}
+
+.process-grid {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 1rem;
+	font-size: 0.9375rem;
+}
+
+.process-grid a,
+.menu-grid a,
+.video-grid li {
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: var(--shadow-sm);
+	background: var(--bg-primary);
+	font-weight: 600;
+}
+
+.process-grid a,
+.menu-grid a {
+	display: flex;
+	flex-direction: column;
+	cursor: zoom-in;
+}
+
+.process-grid a > span,
+.menu-grid a > span {
+	display: flex;
+	flex: 1;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem clamp(0.625rem, 2vw, 1rem);
+}
+
+.process-grid span span,
+.menu-grid span span {
+	color: var(--bronze);
+}
+
+.process-grid img,
+.menu-grid img {
+	width: 100%;
+	border-bottom: 1px solid var(--border-color);
+}
+
+.process-grid a:hover,
+.menu-grid a:hover {
+	border-color: var(--bronze);
+	box-shadow: var(--shadow-md);
+}
+
+.video-grid li {
+	background: var(--primary-color);
+	color: var(--ivory);
+}
+
+.video-grid a {
+	display: block;
+}
+
+.video-grid li:focus-within {
+	outline: 3px solid var(--focus-color);
+	outline-offset: 3px;
+}
+
+.video-grid img,
+.video-grid iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: 0;
+}
+
+.video-grid iframe {
+	min-height: 200px;
+}
+
+.video-grid iframe + a img,
+.video-grid iframe + a svg {
+	display: none;
+}
+
+.video-grid iframe + a time::after {
+	content: " ↗";
+	color: var(--accent-color);
+}
+
+.video-title {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0.875rem 1.25rem;
+}
+
+.video-title svg {
+	color: var(--accent-color);
+}
+
+.video-title time {
+	margin-left: auto;
+	font-variant-numeric: tabular-nums;
+	color: var(--mist);
+}
+
+.video-grid a:hover {
+	background: var(--primary-light);
+}
+
+.nilas-section .project-notes {
+	max-width: none;
+	margin-top: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+	.gallery-options {
+		display: grid;
+		grid-template-columns: 1fr 0.8fr 0.8fr 1.05fr 1.1fr;
+		gap: 0.25rem;
+		padding-inline: 0.5rem;
+	}
+
+	.gallery-options button {
+		padding-inline: 0;
+		font-size: clamp(0.75rem, 3.45vw, 0.9375rem);
+	}
+}
+
+@media (max-width: 920px) {
+	.process-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 768px) {
+	.nilas-intro {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gallery-track figcaption {
+		gap: 0.25rem;
+	}
+
+	.nilas-brand {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		text-align: left;
+	}
+
+	.nilas-brand img {
+		width: 25%;
+		margin: 0;
+	}
+}
+
+@media (max-width: 700px) {
+	.menu-grid,
+	.video-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 560px) {
+	.nilas-brand {
+		display: block;
+		text-align: center;
+	}
+
+	.nilas-brand img {
+		width: 96px;
+		margin: 0 auto 0.75rem;
+	}
+
+	.process-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+
+	.process-grid a:last-child {
+		grid-column: 1 / -1;
+	}
+}

@@ -6,7 +6,7 @@
 	<meta name="description" content="Alianza Oficial con Kemik & Hikvision - Instalador certificado y colaborador directo en Guatemala">
 	<meta name="keywords" content="hikvision, kemik, instalador oficial, seguridad, videovigilancia, Guatemala, certificado">
 	<meta name="author" content="Wilmer Pelicó">
-	<meta name="theme-color" content="#003770">
+	<meta name="theme-color" content="#0F1739">
 	<!-- Open Graph Meta Tags -->
 	<meta property="og:title" content="Alianza Oficial Kemik & Hikvision - Wilmer Pelicó">
 	<meta property="og:description" content="Instalador oficial Hikvision y colaborador directo con Kemik. Evidencia de capacitaciones, eventos y certificación.">
@@ -21,90 +21,108 @@
 	<meta name="twitter:description" content="Instalador oficial Hikvision y colaborador directo con Kemik. Evidencia de capacitaciones, eventos y certificación.">
 	<meta name="twitter:image" content="https://wilmere.github.io/img/alianza/grupo1.jpeg">
 	<title>Alianza Oficial Kemik & Hikvision - Wilmer Pelicó</title>
-	<link rel="stylesheet" type="text/css" href="css/estilos.css">
-	<link rel="icon" href="img/favicon.ico" type="image/png">
+	<link rel="icon" href="img/favicon.ico">
+	<link rel="stylesheet" href="css/estilos.css?v=13">
+	<link rel="stylesheet" href="css/proyecto-web.css?v=2">
+	<script src="js/galeria-proyecto.js" defer></script>
 	<style>
-		.alianza-section {
-			padding: 4rem 0;
-			background: var(--bg-secondary);
-		}
-		.alianza-gallery {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 2rem;
-			justify-content: center;
-			margin-bottom: 2rem;
-		}
-		.alianza-gallery img {
-			max-width: 320px;
-			max-height: 200px;
-			width: auto;
-			height: auto;
-			border-radius: 1rem;
-			box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-			background: #fff;
-			object-fit: contain;
-		}
-		.alianza-video {
-			margin: 3rem auto 2rem;
-			max-width: 700px;
+		.alliance-certificate {
+			margin-top: clamp(2rem, 5vw, 4rem);
 			text-align: center;
 		}
-		.alianza-video video {
+
+		.alliance-certificate embed {
+			display: block;
+			margin-top: 1.5rem;
 			width: 100%;
-			border-radius: 1rem;
-			box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-			background: #fff;
+			height: min(70svh, 800px);
+			border-radius: var(--radius-lg);
 		}
-		.alianza-cert {
-			text-align: center;
-			margin-top: 2rem;
-		}
-		.alianza-cert p {
-			font-size: 1.1rem;
-			color: var(--text-secondary);
-			margin-bottom: 1rem;
+
+		@media (max-width: 768px) {
+			.alliance-certificate embed {
+				display: none;
+			}
 		}
 	</style>
 </head>
 <body>
-	<nav class="navbar">
-		<div class="container nav-container">
-			<a href="index.html" class="logo">
-				<img src="img/milogo/horizontal.png" alt="Wilmer Pelicó" class="logo-img" style="height:40px;width:auto;">
+	<nav class="navbar project-nav" aria-label="Navegación del servicio">
+		<div class="container">
+			<a class="back-link" href="index.html#servicios">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20 12H4m7-7-7 7 7 7"/>
+				</svg>
+				Volver a servicios
+			</a>
+			<a href="index.html" aria-label="Inicio de Wilmer Pelicó">
+				<img class="logo-nav" src="img/milogo/horizontal.webp" width="540" height="169" alt="Wilmer Pelicó">
 			</a>
 		</div>
 	</nav>
-	<main>
-		<section class="alianza-section">
-			<div class="container">
-				<h1 class="section-title" style="text-align:center;">Alianza Oficial con Kemik & Hikvision</h1>
-				<p class="section-subtitle" style="text-align:center;max-width:700px;margin:0 auto 2rem;">
-					Soy parte del grupo oficial de instaladores Hikvision Guatemala y colaborador directo con Kemik. Aquí puedes ver evidencia de mi relación profesional con ambas marcas, incluyendo fotos de capacitaciones, eventos y mi certificado oficial.
-				</p>
-				<div class="alianza-gallery">
-					<img src="img/alianza/HikvisionGuatemala.jpg" alt="Evento Hikvision Guatemala" style="filter: brightness(150%);">
-					<img src="img/alianza/grupo1.jpeg" alt="Grupo Instaladores Hikvision">
-					<img src="img/alianza/grupo2.jpeg" alt="Grupo Instaladores Hikvision">
-					<img src="img/alianza/explicando.jpeg" alt="Capacitación Hikvision">
+
+	<main class="project-detail">
+		<div class="container">
+			<header class="project-header">
+				<h1>Alianza Oficial con Kemik &amp; Hikvision</h1>
+				<p class="project-subtitle">Soy parte del grupo oficial de instaladores Hikvision Guatemala y colaborador directo con Kemik.</p>
+			</header>
+
+			<section class="project-gallery" aria-label="Imágenes de la alianza">
+				<div class="gallery-track">
+					<figure data-view="Equipo">
+						<div class="gallery-image">
+							<img src="img/alianza/grupo1.jpeg" width="2048" height="1152" alt="Grupo de instaladores de Hikvision Guatemala." fetchpriority="high" decoding="async">
+						</div>
+						<figcaption>
+							Grupo de instaladores de Hikvision Guatemala.
+							<a href="img/alianza/grupo1.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagen de equipo" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
+					<figure data-view="Evento">
+						<div class="gallery-image">
+							<img src="img/alianza/HikvisionGuatemala.webp" width="1200" height="1600" alt="Evento de Hikvision Guatemala." loading="lazy" decoding="async" style="filter: brightness(150%)">
+						</div>
+						<figcaption>
+							Evento de Hikvision Guatemala.
+							<a href="img/alianza/HikvisionGuatemala.webp" target="_blank" rel="noopener" aria-label="Ampliar imagen de evento" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
+					<figure data-view="Instaladores">
+						<div class="gallery-image">
+							<img src="img/alianza/grupo2.jpeg" width="2048" height="1152" alt="Encuentro de instaladores de Hikvision." loading="lazy" decoding="async">
+						</div>
+						<figcaption>
+							Encuentro de instaladores de Hikvision.
+							<a href="img/alianza/grupo2.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagen de instaladores" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
+					<figure data-view="Capacitación">
+						<div class="gallery-image">
+							<img src="img/alianza/explicando.jpeg" width="2048" height="1154" alt="Capacitación de Hikvision." loading="lazy" decoding="async">
+						</div>
+						<figcaption>
+							Capacitación de Hikvision.
+							<a href="img/alianza/explicando.jpeg" target="_blank" rel="noopener" aria-label="Ampliar imagen de capacitación" title="Abrir imagen a tamaño completo">Ampliar <span aria-hidden="true">↗</span></a>
+						</figcaption>
+					</figure>
 				</div>
-				<div class="alianza-cert">
-					<p>Certificado oficial de instalador Hikvision</p>
-					<embed src="img/alianza/certificado.pdf" type="application/pdf" width="100%" height="500px">
-				</div>
-				<a href="index.html#inicio" class="back-button" style="margin-top:3rem;">
-					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-						<polyline points="15 18 9 12 15 6"/>
-					</svg>
-					Volver al Inicio
+			</section>
+
+			<section class="alliance-certificate">
+				<h2>Certificado oficial de instalador Hikvision</h2>
+				<a class="website-link" href="img/alianza/certificado.pdf" target="_blank" rel="noopener">
+					Abrir certificado en PDF <span aria-hidden="true">↗</span>
 				</a>
-			</div>
-		</section>
+				<embed src="img/alianza/certificado.pdf" type="application/pdf" title="Certificado oficial de instalador Hikvision">
+			</section>
+		</div>
 	</main>
+
 	<footer class="footer">
 		<div class="container">
 			<div class="footer-bottom">
-				<p>&copy; 2025 Wilmer Pelicó. Todos los derechos reservados.</p>
+				<p>&copy; 2026 Wilmer Pelicó. Todos los derechos reservados.</p>
 			</div>
 		</div>
 	</footer>

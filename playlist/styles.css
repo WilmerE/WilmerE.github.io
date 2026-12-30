@@ -14,10 +14,13 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Nunito", sans-serif;
+.player-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: calc(100svh - 70px);
+  padding: 24px;
+  line-height: 1.4;
   color: var(--text-main);
   background:
     radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55) 0 20%, transparent 45%),
@@ -25,21 +28,20 @@ body {
     linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
 }
 
-.player-shell {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-
 .player-card {
   width: min(720px, 100%);
+  overflow-wrap: anywhere;
   background: linear-gradient(180deg, #fffefb, var(--card));
   border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: var(--shadow);
   padding: 28px;
-  animation: rise-in 650ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .player-card {
+    animation: rise-in 650ms ease-out;
+  }
 }
 
 .eyebrow {
@@ -53,13 +55,12 @@ body {
 
 h1 {
   margin: 8px 0 6px;
-  font-family: "Marcellus", serif;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
 }
 
 .subtitle {
   margin: 0 0 16px;
+  font-family: var(--font-subheading);
   color: var(--text-soft);
 }
 
@@ -75,22 +76,56 @@ h1 {
   margin-bottom: 12px;
 }
 
+.local-audio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--accent-strong);
+  color: white;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.playlist:not(:empty) + .local-audio {
+  margin-top: 16px;
+}
+
+.local-audio input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.local-audio:focus-within {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
 .playlist {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
 .song-btn {
   width: 100%;
+  font: inherit;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--text-main);
   text-align: left;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 8px 14px;
   cursor: pointer;
   transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }

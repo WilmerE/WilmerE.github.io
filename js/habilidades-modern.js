@@ -5,22 +5,22 @@
 // Skills data with modern ES6 structure
 const skillsData = {
 	diseño: [
-		{ nombre: 'Photoshop', dominio: 90, icon: '🎨' },
-		{ nombre: 'Illustrator', dominio: 85, icon: '✏️' },
-		{ nombre: 'After Effects', dominio: 80, icon: '🎬' },
-		{ nombre: 'Blender', dominio: 80, icon: '🧊' }
+		{ nombre: 'Photoshop', dominio: 90 },
+		{ nombre: 'Illustrator', dominio: 85 },
+		{ nombre: 'After Effects', dominio: 80 },
+		{ nombre: 'Blender', dominio: 80 }
 	],
 	backend: [
-		{ nombre: 'Java', dominio: 75, icon: '☕' },
-		{ nombre: 'Python', dominio: 80, icon: '🐍' },
-		{ nombre: 'PHP', dominio: 90, icon: '🐘' },
-		{ nombre: 'C++', dominio: 75, icon: '⚙️' }
+		{ nombre: 'Java', dominio: 75 },
+		{ nombre: 'Python', dominio: 80 },
+		{ nombre: 'PHP', dominio: 90 },
+		{ nombre: 'C++', dominio: 75 }
 	],
 	frontend: [
-		{ nombre: 'HTML', dominio: 90, icon: '📄' },
-		{ nombre: 'JavaScript', dominio: 85, icon: '⚡' },
-		{ nombre: 'CSS', dominio: 90, icon: '🎨' },
-		{ nombre: 'jQuery', dominio: 85, icon: '📚' }
+		{ nombre: 'HTML', dominio: 90 },
+		{ nombre: 'JavaScript', dominio: 85 },
+		{ nombre: 'CSS', dominio: 90 },
+		{ nombre: 'jQuery', dominio: 85 }
 	]
 };
 
@@ -90,7 +90,6 @@ class SkillsManager {
 		card.style.transitionDelay = `${index * 0.1}s`;
 		
 		card.innerHTML = `
-			<div class="skill-icon">${skill.icon}</div>
 			<div class="skill-name">${skill.nombre}</div>
 			<div class="skill-bar">
 				<div class="skill-progress" data-progress="${skill.dominio}"></div>
@@ -140,10 +139,7 @@ class SmoothScroll {
 				if (targetElement) {
 					const offsetTop = targetElement.offsetTop - 70; // Account for fixed navbar
 					
-					window.scrollTo({
-						top: offsetTop,
-						behavior: 'smooth'
-					});
+					window.scrollTo({ top: offsetTop });
 				}
 			});
 		});
@@ -167,16 +163,14 @@ class AnimationObserver {
 			entries.forEach(entry => {
 				if (entry.isIntersecting) {
 					entry.target.classList.add('visible');
-					
-					// Optional: unobserve after animation
-					// observer.unobserve(entry.target);
+					observer.unobserve(entry.target);
 				}
 			});
 		}, this.observerOptions);
 
 		// Observe elements
 		const elementsToAnimate = document.querySelectorAll(
-			'.fade-in, .project-card, .skill-card, .stat, .contact-item'
+			'.project-card, .skill-card, .stat, .contact-item'
 		);
 		
 		elementsToAnimate.forEach(el => observer.observe(el));
@@ -189,18 +183,28 @@ class AnimationObserver {
 class NavbarController {
 	constructor() {
 		this.navbar = document.querySelector('.navbar');
+		this.sections = [...this.navbar.querySelectorAll('.nav-menu a')].reverse()
+			.map(link => ({ link, section: document.querySelector(link.hash) }));
 		this.lastScroll = 0;
 		this.init();
 	}
 
 	init() {
+		this.handleScroll();
 		window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
 	}
 
 	handleScroll() {
 		const currentScroll = window.pageYOffset;
+		const active = this.sections.find(({ section }) => section.offsetTop <= currentScroll + 100)?.link;
+		if (active !== this.active) {
+			this.active?.removeAttribute('aria-current');
+			active?.setAttribute('aria-current', 'location');
+			this.active = active;
+		}
 		
 		if (currentScroll <= 0) {
+			this.lastScroll = 0;
 			this.navbar.classList.remove('scroll-up');
 			this.navbar.classList.remove('scroll-down');
 			return;
@@ -327,16 +331,8 @@ class ContactForm {
 		const messageEl = document.createElement('div');
 		messageEl.className = `form-message form-message-${type}`;
 		messageEl.textContent = message;
-		messageEl.style.cssText = `
-			padding: 1rem;
-			margin-top: 1rem;
-			border-radius: 8px;
-			background: ${type === 'success' ? '#d4edda' : '#f8d7da'};
-			color: ${type === 'success' ? '#155724' : '#721c24'};
-			border: 1px solid ${type === 'success' ? '#c3e6cb' : '#f5c6cb'};
-			animation: slideIn 0.3s ease-out;
-		`;
-		
+		messageEl.setAttribute('role', type === 'success' ? 'status' : 'alert');
+
 		// Insert after form
 		this.form.appendChild(messageEl);
 		
@@ -350,186 +346,154 @@ class ContactForm {
 }
 
 // ===================================
-// PERFORMANCE OPTIMIZATION
+// CLIENTES
 // ===================================
-class PerformanceOptimizer {
-	constructor() {
-		this.init();
-	}
+class ClientsView {
+	constructor(section) {
+		this.section = section;
+		this.viewport = section.querySelector('.clients-viewport');
+		this.orbit = section.querySelector('.clients-orbit-container');
+		this.controls = section.querySelector('.clients-controls');
+		this.zoom = this.controls.querySelector('output');
+		this.zoomIn = this.controls.querySelector('[data-action="in"]');
+		this.zoomOut = this.controls.querySelector('[data-action="out"]');
+		this.pointers = new Map();
+		this.x = 0;
+		this.y = 0;
+		this.scale = 1;
 
-	init() {
-		// Lazy load images
-		this.lazyLoadImages();
-		
-		// Preload critical resources
-		this.preloadResources();
-	}
-
-	lazyLoadImages() {
-		const images = document.querySelectorAll('img[loading="lazy"]');
-		
-		if ('loading' in HTMLImageElement.prototype) {
-			// Browser supports native lazy loading
-			return;
-		}
-		
-		// Fallback for browsers that don't support native lazy loading
-		const imageObserver = new IntersectionObserver((entries) => {
-			entries.forEach(entry => {
-				if (entry.isIntersecting) {
-					const img = entry.target;
-					img.src = img.dataset.src;
-					img.classList.remove('lazy');
-					imageObserver.unobserve(img);
-				}
-			});
+		this.controls.hidden = false;
+		this.viewport.classList.add('is-interactive');
+		this.controls.addEventListener('click', event => {
+			const button = event.target.closest('button');
+			if (button) this.runAction(button.dataset.action);
 		});
-		
-		images.forEach(img => imageObserver.observe(img));
-	}
-
-	preloadResources() {
-		// Preload fonts
-		const fonts = [
-			'/fonts/HelveticaNeueLTPro-BlkCn.otf',
-			'/fonts/HelveticaNeueLTPro-MdCn.otf'
-		];
-		
-		fonts.forEach(font => {
-			const link = document.createElement('link');
-			link.rel = 'preload';
-			link.as = 'font';
-			link.href = font;
-			link.crossOrigin = 'anonymous';
-			document.head.appendChild(link);
+		this.viewport.addEventListener('keydown', event => this.onKey(event));
+		this.viewport.addEventListener('pointerdown', event => this.start(event));
+		this.viewport.addEventListener('pointermove', event => this.move(event));
+		this.viewport.addEventListener('lostpointercapture', event => {
+			this.pointers.delete(event.pointerId);
+			if (!this.pointers.size) this.viewport.classList.remove('is-dragging');
 		});
-	}
-}
-
-// ===================================
-// CLIENTS ORBIT CONTROLLER
-// ===================================
-class ClientsOrbit {
-	constructor() {
-		this.orbitContainer = document.querySelector('.clients-orbit-container');
-		this.clientNodes = document.querySelectorAll('.client-node');
-		this.lines = document.querySelectorAll('.connection-lines line');
-		this.init();
-	}
-
-	init() {
-		if (!this.orbitContainer) return;
-
-		// Update line coordinates to match node positions
-		// this.updateLineCoordinates(); // Comentado - usando coordenadas HTML manuales
-
-		// Add hover effects
-		this.clientNodes.forEach((node, index) => {
-			node.addEventListener('mouseenter', () => this.handleNodeHover(node, index));
-			node.addEventListener('mouseleave', () => this.handleNodeLeave(node));
+		this.viewport.addEventListener('click', event => {
+			if (this.dragged && event.detail) event.preventDefault();
 		});
-
-		// Update line coordinates based on actual node positions
-		this.updateLineCoordinates();
-
-		// Optional: Enable automatic rotation
-		// Uncomment the line below to enable slow rotation
-		// this.orbitContainer.classList.add('animated');
-
-		// Add entrance animation
-		this.animateEntrance();
-	}
-
-	updateLineCoordinates() {
-		// Get the actual position of nodes in the viewport
-		const container = document.querySelector('.clients-orbit-container');
-		const containerRect = container.getBoundingClientRect();
-		const centerX = 350; // SVG center
-		const centerY = 350;
-		
-		this.clientNodes.forEach((node, index) => {
-			const nodeRect = node.getBoundingClientRect();
-			const line = this.lines[index];
-			
-			// Calculate node center relative to container
-			const nodeCenterX = nodeRect.left + nodeRect.width / 2 - containerRect.left;
-			const nodeCenterY = nodeRect.top + nodeRect.height / 2 - containerRect.top;
-			
-			// Convert to SVG coordinates (container is 700x700)
-			const svgX = (nodeCenterX / containerRect.width) * 700;
-			const svgY = (nodeCenterY / containerRect.height) * 700;
-			
-			line.setAttribute('x1', centerX);
-			line.setAttribute('y1', centerY);
-			line.setAttribute('x2', svgX.toFixed(1));
-			line.setAttribute('y2', svgY.toFixed(1));
-		});
-	}
-
-	handleNodeHover(node, index) {
-		// Increase z-index and dim other nodes
-		node.style.zIndex = '10';
-		this.clientNodes.forEach((otherNode, otherIndex) => {
-			if (otherIndex !== index) {
-				otherNode.style.opacity = '0.3';
+		this.viewport.addEventListener('focusin', event => {
+			const link = event.target;
+			if (!link.matches('.client-link:focus-visible')) return;
+			const rect = link.getBoundingClientRect();
+			const view = this.viewport.getBoundingClientRect();
+			if (rect.left < view.left || rect.right > view.right || rect.top < view.top || rect.bottom > view.bottom) {
+				this.runAction('reset');
 			}
 		});
-		
-		// Highlight ONLY the corresponding line
-		const line = this.lines[index];
-		if (line) {
-			line.setAttribute('opacity', '0.8');
-			line.setAttribute('stroke-width', '4');
+		new ResizeObserver(([entry]) => {
+			this.width = entry.contentRect.width;
+			this.height = entry.contentRect.height;
+			this.render();
+		}).observe(this.orbit);
+		new IntersectionObserver(([entry]) => {
+			this.section.classList.toggle('is-offscreen', !entry.isIntersecting);
+		}).observe(this.viewport);
+	}
+
+	render() {
+		// Mantener una parte del grupo al alcance incluso al arrastrar hasta un borde.
+		const limitX = (this.width ?? this.orbit.offsetWidth) * this.scale * 0.32;
+		const limitY = (this.height ?? this.orbit.offsetHeight) * this.scale * 0.32;
+		this.x = Math.max(-limitX, Math.min(limitX, this.x));
+		this.y = Math.max(-limitY, Math.min(limitY, this.y));
+		this.orbit.style.transform = `translate(${this.x}px, ${this.y}px) scale(${this.scale})`;
+		this.viewport.classList.toggle('is-zoomed', this.scale > 1);
+		const label = Math.round(this.scale * 100) + '%';
+		if (this.zoom.value !== label) this.zoom.value = label;
+		this.zoomIn.disabled = this.scale >= 2.5;
+		this.zoomOut.disabled = this.scale <= 0.6;
+	}
+
+	// Punto de referencia en coordenadas relativas al centro de la vista.
+	setZoom(scale, x = 0, y = 0) {
+		const next = Math.max(0.6, Math.min(2.5, scale));
+		this.x = x + (this.x - x) * next / this.scale;
+		this.y = y + (this.y - y) * next / this.scale;
+		this.scale = next;
+
+		// El navegador no tiene en cuenta las transformaciones al elegir un srcset.
+		if (next > 1.25 && !this.zoomImagesReady) {
+			this.zoomImagesReady = true;
+			this.orbit.querySelectorAll('img').forEach(img => {
+				img.sizes = '(max-width: 800px) 55vw, min(30vw, 432px)';
+			});
 		}
 	}
 
-	handleNodeLeave(node) {
-		// Reset all nodes
-		node.style.zIndex = '5';
-		this.clientNodes.forEach(otherNode => {
-			otherNode.style.opacity = '1';
-		});
-		
-		// Hide all lines again
-		this.lines.forEach(line => {
-			line.setAttribute('opacity', '0');
-			line.setAttribute('stroke-width', '2');
-		});
+	runAction(action) {
+		switch (action) {
+			case 'in': this.setZoom((Math.round(this.scale * 100) + 20) / 100); break;
+			case 'out': this.setZoom((Math.round(this.scale * 100) - 20) / 100); break;
+			case 'reset':
+				this.x = this.y = 0;
+				this.scale = 1;
+				break;
+			case 'motion': {
+				const paused = this.section.classList.toggle('is-paused');
+				const button = this.controls.querySelector('[data-action="motion"]');
+				button.title = paused ? 'Reanudar animación' : 'Pausar animación';
+				button.setAttribute('aria-label', button.title);
+				return;
+			}
+			case 'ArrowLeft': this.x -= 32; break;
+			case 'ArrowRight': this.x += 32; break;
+			case 'ArrowUp': this.y -= 32; break;
+			case 'ArrowDown': this.y += 32; break;
+		}
+		this.render();
 	}
 
-	animateEntrance() {
-		this.clientNodes.forEach((node, index) => {
-			node.style.opacity = '0';
-			node.style.transform = node.style.transform + ' scale(0)';
-			
-			setTimeout(() => {
-				node.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-				node.style.opacity = '1';
-				
-				// Get the current transform and update it
-				const currentTransform = window.getComputedStyle(node).transform;
-				const matrix = new DOMMatrix(currentTransform);
-				
-				// Extract rotation and translation
-				const angle = Math.atan2(matrix.b, matrix.a);
-				const totalNodes = this.clientNodes.length;
-				const positionAngle = (index * (360 / totalNodes)) * Math.PI / 180;
-				const containerWidth = this.orbitContainer.getBoundingClientRect().width;
-				const radius = containerWidth * 0.4;
-				
-				node.style.transform = `rotate(${positionAngle}rad) translate(${radius}px) rotate(-${positionAngle}rad) scale(1)`;
-			}, index * 100);
-		});
-		
-		// Lines stay invisible - only appear on hover
-		this.lines.forEach((line) => {
-			line.setAttribute('opacity', '0');
-		});
+	onKey(event) {
+		if (event.ctrlKey || event.metaKey || event.altKey) return;
+		const keys = { '+': 'in', '=': 'in', '-': 'out', '0': 'reset' };
+		const action = keys[event.key] || (event.key.startsWith('Arrow') && event.key);
+		if (!action) return;
+		event.preventDefault();
+		this.runAction(action);
 	}
 
-	// Method to toggle automatic rotation
-	toggleRotation() {
-		this.orbitContainer.classList.toggle('animated');
+	start(event) {
+		if (event.button !== 0 || this.pointers.size >= 2) return;
+		// Capturar sobre el enlace original para conservar la navegación con un toque.
+		event.target.setPointerCapture(event.pointerId);
+		this.dragged = this.pointers.size > 0;
+		this.pointers.set(event.pointerId, event);
+	}
+
+	move(event) {
+		const previous = this.pointers.get(event.pointerId);
+		if (!previous) return;
+		const dx = event.clientX - previous.clientX;
+		const dy = event.clientY - previous.clientY;
+		if (!this.dragged && Math.hypot(dx, dy) < 5) return;
+
+		// Un deslizamiento vertical sobre el fondo debe seguir desplazando la página.
+		if (!this.dragged && event.pointerType === 'touch' && this.scale <= 1 &&
+			Math.abs(dy) > Math.abs(dx) && !event.target.closest('.client-link, .move-hint')) return;
+
+		this.dragged = true;
+		this.viewport.classList.add('is-dragging');
+		if (this.pointers.size === 2) {
+			const other = [...this.pointers.values()].find(point => point !== previous);
+			const distance = point => Math.hypot(point.clientX - other.clientX, point.clientY - other.clientY);
+			const view = this.viewport.getBoundingClientRect();
+			this.setZoom(
+				this.scale * distance(event) / Math.max(distance(previous), 1),
+				(previous.clientX + other.clientX - view.width) / 2 - view.left,
+				(previous.clientY + other.clientY - view.height) / 2 - view.top
+			);
+		}
+		this.x += dx / this.pointers.size;
+		this.y += dy / this.pointers.size;
+		this.pointers.set(event.pointerId, event);
+		this.render();
 	}
 }
 
@@ -544,8 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	new NavbarController();
 	new MobileMenu();
 	new ContactForm();
-	new PerformanceOptimizer();
-	new ClientsOrbit();
+	new ClientsView(document.getElementById('clientes'));
 	
 	console.log('✅ Portfolio initialized successfully!');
 });
@@ -561,6 +524,6 @@ if (typeof module !== 'undefined' && module.exports) {
 		NavbarController,
 		MobileMenu,
 		ContactForm,
-		PerformanceOptimizer
+		ClientsView
 	};
 }

@@ -3,29 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Playlist de Adoracion</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <title>Playlist de Adoración · Wilmer Pelicó</title>
+    <link rel="icon" href="../img/favicon.ico" />
+    <link rel="stylesheet" href="../css/estilos.css?v=17" />
+    <link rel="stylesheet" href="../css/proyecto-web.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
+    <nav class="navbar project-nav" aria-label="Navegación del proyecto">
+      <div class="container">
+        <a class="back-link" href="../index.html#proyectos">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+          Volver a proyectos
+        </a>
+        <a href="../index.html" aria-label="Inicio de Wilmer Pelicó">
+          <img class="logo-nav" src="../img/milogo/horizontal.webp" width="540" height="169" alt="Wilmer Pelicó" />
+        </a>
+      </div>
+    </nav>
     <main class="player-shell">
       <section class="player-card">
         <p class="eyebrow">HIMNOS EVANGÉLICOS</p>
         <h1>Playlist de Adoración</h1>
         <p class="subtitle">Reproductor para compartir alabanzas.</p>
 
-        <audio id="audioPlayer" controls preload="metadata" class="audio"></audio>
+        <audio id="audioPlayer" controls preload="none" class="audio"></audio>
 
-        <div id="statusMessage" class="status">Cargando canciones...</div>
+        <div id="statusMessage" class="status" role="status">Cargando canciones…</div>
         <ul id="playlist" class="playlist" aria-label="Lista de canciones"></ul>
+        <label class="local-audio">
+          <input id="audioFiles" type="file" accept="audio/*" multiple />
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5h12M3 10h8M3 15h5m9-3v9m-4.5-4.5h9"/>
+          </svg>
+          Elegir audios del dispositivo
+        </label>
       </section>
     </main>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
   </body>
 </html>
