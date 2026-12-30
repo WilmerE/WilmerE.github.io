@@ -21,6 +21,16 @@ const skillsData = {
 		{ nombre: 'JavaScript', dominio: 85 },
 		{ nombre: 'CSS', dominio: 90 },
 		{ nombre: 'jQuery', dominio: 85 }
+	],
+	datos: [
+		{
+			nombre: 'Administración SQL (DBA)', dominio: 80, superior: true,
+			herramientas: ['MySQL', 'SQLite', 'PostgreSQL', 'MariaDB']
+		},
+		{
+			nombre: 'Plataformas en la nube', dominio: 70,
+			herramientas: ['Firebase', 'Supabase']
+		}
 	]
 };
 
@@ -42,6 +52,7 @@ class SkillsManager {
 
 	setupTabs() {
 		this.skillTabs.forEach(tab => {
+			tab.setAttribute('aria-pressed', String(tab.dataset.category === this.currentCategory));
 			tab.addEventListener('click', (e) => {
 				this.handleTabClick(e.currentTarget);
 			});
@@ -52,8 +63,11 @@ class SkillsManager {
 		const category = tab.dataset.category;
 		
 		// Update active tab
-		this.skillTabs.forEach(t => t.classList.remove('active'));
-		tab.classList.add('active');
+		if (category === this.currentCategory) return;
+		this.skillTabs.forEach(item => {
+			item.classList.toggle('active', item === tab);
+			item.setAttribute('aria-pressed', String(item === tab));
+		});
 		
 		// Update skills display
 		this.currentCategory = category;
@@ -66,7 +80,8 @@ class SkillsManager {
 		// Fade out current skills
 		this.skillsGrid.style.opacity = '0';
 		
-		setTimeout(() => {
+		clearTimeout(this.pendingDisplay);
+		this.pendingDisplay = setTimeout(() => {
 			// Clear current skills
 			this.skillsGrid.innerHTML = '';
 			
@@ -86,15 +101,20 @@ class SkillsManager {
 
 	createSkillCard(skill, index) {
 		const card = document.createElement('div');
-		card.className = 'skill-card';
+		card.className = skill.herramientas ? 'skill-card skill-group' : 'skill-card';
+		const tools = skill.herramientas
+			? '<ul class="skill-tools">' + skill.herramientas.map(name => '<li>' + name + '</li>').join('') + '</ul>'
+			: '';
+		const level = skill.superior ? 'Más del ' + skill.dominio + ' %' : skill.dominio + ' %';
 		card.style.transitionDelay = `${index * 0.1}s`;
 		
 		card.innerHTML = `
 			<div class="skill-name">${skill.nombre}</div>
-			<div class="skill-bar">
+			${tools}
+			<div class="skill-bar" aria-hidden="true">
 				<div class="skill-progress" data-progress="${skill.dominio}"></div>
 			</div>
-			<span class="skill-percentage">${skill.dominio}%</span>
+			<span class="skill-percentage">${level}</span>
 		`;
 		
 		return card;
@@ -127,7 +147,7 @@ class SmoothScroll {
 	}
 
 	init() {
-		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+		document.querySelectorAll('a[href^="#"]:not(.clients-next)').forEach(anchor => {
 			anchor.addEventListener('click', (e) => {
 				e.preventDefault();
 				const targetId = anchor.getAttribute('href');
@@ -371,10 +391,13 @@ class ClientsView {
 		this.viewport.addEventListener('keydown', event => this.onKey(event));
 		this.viewport.addEventListener('pointerdown', event => this.start(event));
 		this.viewport.addEventListener('pointermove', event => this.move(event));
-		this.viewport.addEventListener('lostpointercapture', event => {
+		const release = event => {
 			this.pointers.delete(event.pointerId);
 			if (!this.pointers.size) this.viewport.classList.remove('is-dragging');
-		});
+		};
+		for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+			this.viewport.addEventListener(type, release);
+		}
 		this.viewport.addEventListener('click', event => {
 			if (this.dragged && event.detail) event.preventDefault();
 		});
@@ -474,9 +497,9 @@ class ClientsView {
 		const dy = event.clientY - previous.clientY;
 		if (!this.dragged && Math.hypot(dx, dy) < 5) return;
 
-		// Un deslizamiento vertical sobre el fondo debe seguir desplazando la página.
-		if (!this.dragged && event.pointerType === 'touch' && this.scale <= 1 &&
-			Math.abs(dy) > Math.abs(dx) && !event.target.closest('.client-link, .move-hint')) return;
+		// Un dedo mueve los logos en horizontal. El navegador gestiona el scroll vertical.
+		const singleTouch = event.pointerType === 'touch' && this.pointers.size === 1;
+		if (singleTouch && !this.dragged && Math.abs(dy) >= Math.abs(dx)) return;
 
 		this.dragged = true;
 		this.viewport.classList.add('is-dragging');
@@ -491,7 +514,7 @@ class ClientsView {
 			);
 		}
 		this.x += dx / this.pointers.size;
-		this.y += dy / this.pointers.size;
+		if (!singleTouch) this.y += dy / this.pointers.size;
 		this.pointers.set(event.pointerId, event);
 		this.render();
 	}

@@ -1,0 +1,167 @@
+/* Los gestos verticales desplazan la página, incluso sobre los logos ampliados. */
+.clients-section .clients-viewport,
+.clients-section .client-link,
+.clients-section .move-hint {
+	touch-action: pan-y;
+}
+
+.clients-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.clients-next {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	color: var(--primary-color);
+	background: var(--accent-color);
+	box-shadow: var(--shadow-sm);
+}
+
+.clients-next:is(:hover, :focus-visible) {
+	background: var(--accent-hover);
+	box-shadow: var(--shadow-md);
+}
+
+.move-touch {
+	display: none;
+}
+
+@media (pointer: coarse) {
+	.move-mouse, .move-vertical {
+		display: none;
+	}
+
+	.move-touch {
+		display: inline;
+	}
+}
+
+@media (max-width: 350px) {
+	.clients-actions {
+		gap: 6px;
+	}
+
+	.clients-controls output {
+		width: 3rem;
+	}
+
+	.clients-next {
+		width: 46px;
+		height: 46px;
+	}
+}
+
+/* Dos niveles de dominio, cada uno con sus herramientas. */
+.skills-grid .skill-group {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.skill-group .skill-name {
+	text-wrap: balance;
+}
+
+.skill-tools {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.skill-tools li {
+	font-size: 0.875rem;
+	padding: 0.2rem 0.75rem;
+	background: var(--primary-light);
+	color: var(--ivory);
+	border-radius: 1rem;
+}
+
+.skill-group .skill-bar {
+	margin-top: auto;
+}
+
+.skill-group .skill-percentage {
+	font-size: 1.125rem;
+}
+
+.skill-progress {
+	width: 0;
+}
+
+@media (max-width: 980px) {
+	.skills-selector {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		max-width: 510px;
+		margin-inline: auto;
+		margin-bottom: 2rem;
+	}
+
+	.skill-tab {
+		justify-content: center;
+		padding: 0.9rem 0.5rem;
+		min-height: 50px;
+		font-size: 0.9375rem;
+	}
+
+	.skill-tab svg {
+		flex: none;
+		width: 20px;
+		height: 20px;
+	}
+
+	.skills-grid {
+		margin-top: 2rem;
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.skills-section {
+		padding-top: 5rem;
+	}
+
+	.skill-tools:has(li:nth-child(4)) {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		align-self: center;
+	}
+
+	.skills-section .section-subtitle {
+		margin-bottom: 2rem;
+	}
+
+	.skill-tab {
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.875rem;
+	}
+
+	.skill-group {
+		padding: 1.35rem;
+	}
+
+	.skill-group .skill-name {
+		font-size: 1.125rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skills-grid .skill-card, .skills-grid .skill-progress {
+		transition: none;
+	}
+
+	.skill-progress::after {
+		animation: none;
+	}
+}
