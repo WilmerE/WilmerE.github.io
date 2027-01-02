@@ -140,31 +140,32 @@
 }
 
 @media (min-width: 681px) and (max-width: 1000px) {
-	.lesson-list:not(.short-list) .teacher-guide {
+	/* Si el filtro deja una ficha sola en la última fila, ocupa ambas columnas. */
+	.lesson:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: 40% 1fr;
 		align-items: center;
-	}
 
-	.teacher-guide img {
-		border: 0;
+		& img {
+			border: 0;
+		}
 	}
 }
 
 @media (min-width: 1001px) {
-	.short-list .lesson {
+	:is(.short-list .lesson, .teacher-guide) {
 		grid-column: 1 / -1;
 		flex-direction: row;
 	}
 
-	.short-list .lesson img {
+	:is(.short-list .lesson, .teacher-guide) img {
 		width: 32%;
 		border: 0;
 		border-right: 1px solid var(--border-color);
 	}
 
-	.short-list .lesson-body {
+	:is(.short-list .lesson, .teacher-guide) .lesson-body {
 		padding: 2rem;
 	}
 }

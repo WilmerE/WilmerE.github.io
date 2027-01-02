@@ -20,7 +20,7 @@ En escritorio, las primeras nueve tarjetas forman tres filas de tres. **Antojito
 | [Playlist de Adoración](playlist/index.html) | Reproductor web con selección de audios del dispositivo y avance automático entre pistas. |
 | [Llave en Mano](proyecto-creditos.html) | Aplicación Flutter para consultar saldos y registrar cobros de V&S Inversiones, incluso sin conexión. |
 | [Antojitos Nila’s](proyecto-nilas.html) | Línea gráfica, rotulación, menús y visualización 3D del interior para la apertura del restaurante. |
-| [Clases de Diseño Computarizado](proyecto-docencia.html) | Nueve materiales interactivos del ciclo 2027 para 4.º y 5.º de Bachillerato del Colegio Monseñor Aníbal Casasola, donde imparto clases desde 2025. |
+| [Clases de Diseño Computarizado](proyecto-docencia.html) | Diez materiales interactivos del ciclo 2027 para 4.º y 5.º de Bachillerato del Colegio Monseñor Aníbal Casasola, donde imparto clases desde 2025. |
 
 ## Vista previa local
 
@@ -62,7 +62,7 @@ Para reemplazar una imagen, usa un nombre nuevo o cambia su versión en todas la
 
 Las tarjetas normales se muestran en tres columnas desde 1051 px, en dos de 769 a 1050 px y en una hasta 768 px. La clase `.wide-project` reserva una fila completa y coloca la imagen junto al texto a partir de 769 px.
 
-Los [materiales de clase](clases/2027/) se organizan por tema en [proyecto-docencia.html](proyecto-docencia.html). Las versiones públicas de la guía docente y del examen omiten la clave de respuestas.
+Los [materiales de clase](clases/2027/) se organizan por tema en [proyecto-docencia.html](proyecto-docencia.html). El laboratorio de [Teoría del color aplicada](clases/2027/teoria-del-color.html) aparece en «Imagen, color y vectores». Cada material tiene una contraseña propia. Guarda los originales y las contraseñas fuera del repositorio.
 
 ## Autor y uso
 

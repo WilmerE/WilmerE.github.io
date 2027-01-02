@@ -60,10 +60,14 @@ Se sustituyeron los nueve HTML de `clases/2027/` por archivos protegidos autocon
 - Se compararon las versiones originales con la revisión de referencia y se comprobó la conexión mediante una simulación de push.
 - La licencia de Arvo incrustada conserva saltos de línea de Windows y un espacio al final de una línea. Esto puede generar avisos en `git diff --check`. Si se normaliza el texto en otra entrega, actualiza las huellas de los HTML publicados en el kit privado.
 
+## Teoría del color aplicada · 1 de enero de 2027
+
+El catálogo tiene diez materiales. `teoria-del-color.html` aparece junto a imagen y vectores. Su kit privado complementa el de los nueve materiales iniciales y permite regenerar únicamente este laboratorio. Conserva el formulario común con la ilustración de la rueda cromática y comprueba los 15 ejemplos, las armonías, las proporciones de tres y cinco colores y la copia manual de la paleta.
+
 ## Comprobaciones antes de publicar
 
 - Ejecuta `node --check js/habilidades-modern.js` y `python scripts/versionar.py --check` desde la raíz. Si cambian recursos locales, ejecuta `python scripts/versionar.py` y revisa los enlaces actualizados antes de incluirlos.
 - Prueba `index.html` en móvil y escritorio. Desliza verticalmente sobre el centro y sobre un logo, también con la vista ampliada. Comprueba el arrastre lateral, el gesto de dos dedos, el teclado, la pausa y el salto a Habilidades. Revisa las cuatro categorías y que ninguna tarjeta desborde.
-- Abre la ficha de la parroquia desde Proyectos. Comprueba sus seis capturas y la ausencia del botón de salida al sitio parroquial. Verifica también los nueve enlaces del catálogo docente.
+- Abre la ficha de la parroquia desde Proyectos. Comprueba sus seis capturas y la ausencia del botón de salida al sitio parroquial. Verifica también todos los enlaces del catálogo docente.
 - En la entrega se validaron las páginas protegidas con Node.js y Chrome por archivo local y servidor estático local. Se probaron los gestos en Chrome con emulación táctil y anchos de 320 a 1366 píxeles. Queda comprobar el dominio HTTPS tras desplegar, los permisos en teléfonos físicos, el cliente de correo y la impresión física.
 - Revisa `git status --short --branch`, `git diff --stat` y `git diff --cached --stat`. Confirma la cuenta y el remoto antes de publicar. En equipos compartidos, limita la identidad de Git a este repositorio. Conserva los ajustes de otros proyectos y no guardes tokens en las URL.
